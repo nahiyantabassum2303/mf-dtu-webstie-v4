@@ -654,7 +654,8 @@ body.qs-open{overflow:hidden;}
     display:flex; gap:20px;
     overflow-x:auto; scrollbar-width:none;
     scroll-snap-type:x mandatory;
-    padding:2px 2px 12px;
+    /* room above/below so the hover lift (-8px) and shadow aren't clipped by the scroll container */
+    padding:14px 2px 28px; margin-block:-12px -16px;
   }
   .reviews-track::-webkit-scrollbar{display:none;}
   .review-card{
@@ -1453,7 +1454,7 @@ body.qs-open{overflow:hidden;}
   </section>
 
   <!-- Reviews -->
-  <section class="section band" aria-labelledby="reviewsTitle">
+  <section class="section band" id="media" aria-labelledby="reviewsTitle">
     <div class="wrap">
       <div class="reviews-head">
         <h2 id="reviewsTitle">ব্র্যাকের ডিজিটালাইজেশন হাজারো মানুষের জীবন বদলে দিচ্ছে</h2>
@@ -1562,7 +1563,7 @@ body.qs-open{overflow:hidden;}
           <li><a href="about.html">পরিচিতি</a></li>
           <li><a href="service.html">সার্ভিস</a></li>
           <li><a href="#">ক্যারিয়ার</a></li>
-          <li><a href="#">মিডিয়া</a></li>
+          <li><a href="#media">মিডিয়া</a></li>
         </ul>
       </nav>
 
