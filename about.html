@@ -935,6 +935,65 @@
   @media (max-width:520px){
     .feat-grid{grid-template-columns:1fr;}
   }
+
+  /* =========================================================
+     Branch finder pin (floating button on every page) + popup card
+     ========================================================= */
+  .bf-pin{
+    position:fixed; z-index:140;
+    right:clamp(14px, 2.2vw, 28px); bottom:calc(24px + env(safe-area-inset-bottom, 0px));
+    display:flex; align-items:center; gap:0; padding:0; border:0; cursor:pointer; background:none; color:#fff;
+    font:inherit;
+  }
+  .bf-pin-icon{
+    position:relative; width:60px; height:60px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(145deg, var(--pink-600), var(--pink-700));
+    box-shadow:0 10px 24px rgba(168,0,98,.38);
+    transition:transform .3s cubic-bezier(.2,1.5,.4,1), box-shadow .3s ease;
+  }
+  .bf-pin-icon svg{width:30px; height:30px; animation:bfBob 2.6s ease-in-out infinite;}
+  .bf-pin-icon::before, .bf-pin-icon::after{
+    content:""; position:absolute; inset:0; border-radius:50%; border:2px solid var(--pink-600);
+    opacity:0; animation:bfRing 2.8s ease-out infinite;
+  }
+  .bf-pin-icon::after{animation-delay:1.4s;}
+  .bf-pin-label{
+    position:absolute; right:calc(100% + 12px); top:50%; transform:translate(8px,-50%);
+    white-space:nowrap; background:var(--ink); color:#fff; font-size:var(--fs-sm); font-weight:600;
+    padding:8px 14px; border-radius:var(--pill); opacity:0; pointer-events:none;
+    transition:opacity .2s ease, transform .25s ease;
+  }
+  .bf-pin:hover .bf-pin-icon, .bf-pin:focus-visible .bf-pin-icon{transform:scale(1.1) translateY(-3px); box-shadow:0 14px 30px rgba(168,0,98,.5);}
+  .bf-pin:hover .bf-pin-label, .bf-pin:focus-visible .bf-pin-label{opacity:1; transform:translate(0,-50%);}
+  @keyframes bfBob{0%,100%{transform:translateY(0);} 50%{transform:translateY(-3px);}}
+  @keyframes bfRing{0%{transform:scale(1); opacity:.55;} 100%{transform:scale(1.7); opacity:0;}}
+  @media (max-width:760px){
+    body:has(.mobile-cta) .bf-pin{bottom:calc(86px + env(safe-area-inset-bottom, 0px));}
+    .bf-pin-icon{width:54px; height:54px;}
+    .bf-pin-label{display:none;}
+  }
+  body.menu-open .bf-pin{display:none;}
+
+  .bf-modal{position:fixed; inset:0; z-index:450; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(32,20,28,.55); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); animation:bfFade .2s ease;}
+  .bf-modal[hidden]{display:none;}
+  body.bf-open{overflow:hidden;}
+  .bf-card{position:relative; width:min(560px,100%); max-height:calc(100vh - 32px); overflow:auto; text-align:center; background:var(--paper); border-radius:var(--r-md); padding:clamp(28px, 5vw, 44px) clamp(20px, 5vw, 36px); box-shadow:var(--shadow-2); animation:bfPop .5s cubic-bezier(.2,1.3,.4,1);}
+  .bf-badge{width:64px; height:64px; border-radius:20px; margin:0 auto 16px; display:flex; align-items:center; justify-content:center; background:var(--pink-50); color:var(--pink-600);}
+  .bf-badge svg{width:34px; height:34px;}
+  .bf-card h2{font-size:var(--fs-lg); margin-bottom:12px;}
+  .bf-card > p{color:var(--ink-soft); max-width:46ch; margin:0 auto 24px;}
+  .bf-form{display:flex; gap:8px; max-width:520px; margin:0 auto 16px; background:var(--paper); border:1.5px solid var(--line); border-radius:var(--pill); padding:6px;}
+  .bf-form:focus-within{border-color:var(--pink-600);}
+  .bf-form input{flex:1 1 auto; min-width:0; border:none; background:none; outline:none; padding:0 16px; min-height:var(--tap); color:var(--ink); font:inherit;}
+  .bf-form input::placeholder{color:#7A6A73;}
+  .bf-form .btn{flex:0 0 auto;}
+  .bf-x{position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:var(--pill); border:0; background:var(--pink-50); color:var(--pink-700); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:transform .2s ease;}
+  .bf-x:hover{transform:rotate(90deg);}
+  @keyframes bfFade{from{opacity:0;}}
+  @keyframes bfPop{from{opacity:0; transform:scale(.88) translateY(14px);} to{opacity:1; transform:none;}}
+  @media (max-width:480px){ .bf-form{flex-direction:column; border-radius:var(--r-md);} .bf-form input{padding:8px 14px;} }
+  @media (prefers-reduced-motion:reduce){ .bf-pin-icon svg, .bf-pin-icon::before, .bf-pin-icon::after, .bf-card, .bf-modal{animation:none !important;} }
 </style>
 <style>
   /* ---- page-specific: service.html / about.html ---- */
@@ -1337,6 +1396,11 @@
         </button>
         <div class="mega" id="menuDigital">
           <p class="mega-title">অ্যাপ ও প্ল্যাটফর্ম</p>
+          <a class="prod-link" href="ekota.html">
+            <span class="prod-icon"><svg width="18" height="18" aria-hidden="true"><use href="#phoneIcon"/></svg></span>
+            <span class="prod-copy"><span class="name">Ekota</span><span class="desc">রেফারার হয়ে লিড সুপারিশ করুন, কমিশন আয় করুন</span></span>
+            <span class="prod-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
           <a class="prod-link" href="agami.html">
             <span class="prod-icon"><svg width="18" height="18" aria-hidden="true"><use href="#phoneIcon"/></svg></span>
             <span class="prod-copy"><span class="name">Agami</span><span class="desc">হিসাব, ঋণ ও সঞ্চয় একনজরে</span></span>
@@ -1345,11 +1409,6 @@
           <a class="prod-link" href="dcs.html">
             <span class="prod-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
                         <span class="prod-copy"><span class="name">DCS</span><span class="desc">মাঠ পর্যায়ে দ্রুত সেবা ও পেপারলেস কার্যক্রম</span></span>
-            <span class="prod-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </a>
-          <a class="prod-link" href="ekota.html">
-            <span class="prod-icon"><svg width="18" height="18" aria-hidden="true"><use href="#phoneIcon"/></svg></span>
-            <span class="prod-copy"><span class="name">Ekota</span><span class="desc">রেফারার হয়ে লিড সুপারিশ করুন, কমিশন আয় করুন</span></span>
             <span class="prod-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
         </div>
@@ -1439,8 +1498,8 @@
       <nav class="footer-col" aria-label="প্ল্যাটফর্ম লিংক">
         <h4>প্ল্যাটফর্ম</h4>
         <ul>
-          <li><a href="agami.html">আগামী অ্যাপ</a></li>
           <li><a href="ekota.html">একতা অ্যাপ</a></li>
+          <li><a href="agami.html">আগামী অ্যাপ</a></li>
           <li><a href="dcs.html">DCS</a></li>
           <li><a href="https://explore.brac.net/program/branch-locations/" target="_blank" rel="noopener">শাখা অবস্থান</a></li>
         </ul>
@@ -1738,6 +1797,72 @@
 })();
 </script>
 
+<!-- Branch finder: floating pin + popup card -->
+<button type="button" class="bf-pin" id="bfPin" aria-label="নিকটতম শাখা খুঁজুন" aria-haspopup="dialog">
+  <span class="bf-pin-label">শাখা খুঁজুন</span>
+  <span class="bf-pin-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+</button>
+<div class="bf-modal" id="bfModal" hidden>
+  <div class="bf-card" role="dialog" aria-modal="true" aria-labelledby="bfTitle">
+    <button type="button" class="bf-x" aria-label="বন্ধ করুন"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="bf-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+    <h2 id="bfTitle">আপনার নিকটতম ব্র্যাক শাখা খুঁজুন</h2>
+    <p>আমরা বর্তমানে বাংলাদেশজুড়ে ৩,১০০টিরও বেশি শাখার মাধ্যমে সেবা প্রদান করছি</p>
+    <!-- Currently opens the full branch locator. Wire the input to a real search endpoint when one is available. -->
+    <form class="bf-form" action="https://explore.brac.net/program/branch-locations/" method="get" target="_blank" role="search">
+      <label for="bfQuery" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);">জেলা বা উপজেলার নাম</label>
+      <input id="bfQuery" name="q" type="search" placeholder="জেলা বা উপজেলার নাম লিখুন" autocomplete="off">
+      <button class="btn btn-primary" type="submit">শাখা খুঁজুন</button>
+    </form>
+    <a class="link-more" href="https://explore.brac.net/program/branch-locations/" target="_blank" rel="noopener">সব শাখার তালিকা দেখুন <svg width="16" height="16" aria-hidden="true"><use href="#arrowRight"/></svg></a>
+  </div>
+</div>
+<script>
+/* Branch finder popup: opens from the floating pin or any link to #branches */
+(function(){
+  var pin = document.getElementById('bfPin'), modal = document.getElementById('bfModal');
+  if(!pin || !modal) return;
+  var card = modal.querySelector('.bf-card'), closeBtn = modal.querySelector('.bf-x'), input = document.getElementById('bfQuery'), opener = null;
+  function open(from){
+    opener = from || pin;
+    modal.hidden = false;
+    document.body.classList.add('bf-open');
+    card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
+    setTimeout(function(){ input.focus(); }, 60);
+  }
+  function close(){
+    if(modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('bf-open');
+    if(opener && opener.focus) opener.focus();
+  }
+  pin.addEventListener('click', function(){ open(pin); });
+  closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', function(e){ if(e.target === modal) close(); });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href="#branches"]');
+    if(a){ e.preventDefault(); open(a); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(modal.hidden) return;
+    if(e.key === 'Escape'){ close(); return; }
+    if(e.key === 'Tab'){
+      var f = card.querySelectorAll('button, a[href], input');
+      var first = f[0], last = f[f.length - 1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+  function fromHash(){
+    if(location.hash === '#branches'){
+      open(pin);
+      if(history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    }
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
 <script src="lang.js"></script>
 </body>
 </html>
