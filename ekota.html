@@ -547,6 +547,54 @@
   }
   .qs-circle svg{width:28px; height:28px;}
   .qs-item span.label{font-size:var(--fs-sm); font-weight:500; line-height:1.4;}
+.qs-panel-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(112px, 1fr)); gap:8px;}
+.qs-panel-grid .qs-item{flex:none; background:var(--paper);}
+.qs-panel-grid .qs-item:hover{background:var(--pink-50);}
+button.qs-item{border:1px solid transparent; font:inherit; color:inherit; cursor:pointer; transition:transform .2s ease, background .2s ease, border-color .2s ease;}
+.qs-panel-grid .qs-item:hover{transform:translateY(-3px);}
+.qs-panel-grid .qs-item.is-on{background:var(--pink-50); border-color:var(--pink-600);}
+.qs-circle{transition:background .2s ease, color .2s ease, transform .3s cubic-bezier(.2,1.4,.4,1);}
+.qs-item.is-on .qs-circle{background:var(--pink-600); color:#fff; transform:scale(1.08);}
+.qs-modal{position:fixed; inset:0; z-index:400; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(32,20,28,.55); backdrop-filter:blur(4px); animation:qsFadeIn .2s ease;}
+.qs-modal[hidden]{display:none;}
+body.qs-open{overflow:hidden;}
+@keyframes qsFadeIn{from{opacity:0;}}
+.qs-card{--qc:#A80062; --qb:#FDEEF6; position:relative; width:min(720px,100%); max-height:calc(100vh - 32px); overflow:auto; display:grid; grid-template-columns:minmax(190px,270px) 1fr; gap:24px; align-items:center; background:var(--paper); border-radius:var(--r-md); padding:24px; box-shadow:var(--shadow-2);}
+.qs-inner{display:contents;}
+.qs-x{position:absolute; top:12px; right:12px; z-index:1; width:36px; height:36px; border-radius:var(--pill); border:0; background:var(--qb); color:var(--qc); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:transform .2s ease;}
+.qs-x:hover{transform:rotate(90deg);}
+.qs-card.pop{animation:qsPop .5s cubic-bezier(.2,1.3,.4,1);}
+.qs-art{border-radius:var(--r-md); background:var(--qb); overflow:hidden; line-height:0;}
+.qs-art > svg{width:100%; height:auto; display:block;}
+.qs-art img{width:100%; height:100%; object-fit:cover; display:block; aspect-ratio:6/5;}
+.qs-body{display:flex; flex-direction:column; align-items:flex-start; gap:10px; min-width:0;}
+.qs-body h3{font-size:var(--fs-md);}
+.qs-body p{margin:0; color:var(--ink-soft);}
+.qs-tag{font-size:var(--fs-sm); font-weight:600; color:var(--qc); background:var(--qb); border-radius:var(--pill); padding:2px 12px;}
+.qs-pts{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0;}
+.qs-pts li{font-size:var(--fs-sm); color:var(--qc); background:var(--qb); border-radius:var(--pill); padding:3px 12px;}
+.qs-go{display:inline-flex; align-items:center; gap:8px; font-weight:600; color:var(--qc); padding:6px 0; border-bottom:2px solid currentColor;}
+.qs-go svg{transition:transform .2s ease;}
+.qs-go:hover svg{transform:translateX(5px);}
+.qs-fl{animation:qsFloat 3.4s ease-in-out infinite;}
+.qs-bl{transform-box:fill-box; transform-origin:center; animation:qsBlob 5s ease-in-out infinite;}
+.qs-tw{transform-box:fill-box; transform-origin:center; animation:qsTw 2.2s ease-in-out infinite;}
+.qs-card.pop .qs-art{animation:qsPop .6s .08s cubic-bezier(.2,1.3,.4,1) both;}
+.qs-card.pop .qs-body > *{animation:qsUp .45s ease both;}
+.qs-card.pop .qs-body > :nth-child(2){animation-delay:.05s;}
+.qs-card.pop .qs-body > :nth-child(3){animation-delay:.1s;}
+.qs-card.pop .qs-body > :nth-child(4){animation-delay:.15s;}
+.qs-card.pop .qs-body > :nth-child(5){animation-delay:.2s;}
+@keyframes qsFloat{50%{transform:translateY(-7px);}}
+@keyframes qsBlob{50%{transform:scale(1.07);}}
+@keyframes qsTw{50%{transform:scale(.4); opacity:.4;}}
+@keyframes qsPop{from{opacity:0; transform:scale(.88) rotate(-3deg);} to{opacity:1; transform:none;}}
+@keyframes qsUp{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+@media (max-width:720px){ .qs-card{grid-template-columns:1fr; gap:16px; padding:16px; padding-top:56px;} .qs-art{max-width:300px; margin-inline:auto; width:100%;} }
+@media (prefers-reduced-motion:reduce){ .qs-card, .qs-card *, .qs-modal, .qs-item, .qs-circle{animation:none !important; transition:none !important;} }
+.qs-section-grid{margin-top:8px;}
+.qs-section-grid .qs-panel-grid{grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); max-width:900px; margin-inline:auto; gap:12px;}
+.qs-section-grid .qs-item{background:var(--paper); border:1px solid var(--line);}
 
   /* =========================================================
      Reviews
@@ -1146,6 +1194,10 @@
   <symbol id="iconUsers" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.7"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="17" cy="9" r="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M17 14c2.4 0 4.2 1.7 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
   <symbol id="iconUserPlus" viewBox="0 0 24 24" fill="none"><circle cx="10" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19.5c0-3.4 2.9-5.6 6.5-5.6 1.3 0 2.5.3 3.5.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M18 13v6M15 16h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
   <symbol id="iconCheck" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M8 12.5l2.7 2.7L16 9.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="iconShield" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="iconCalc" viewBox="0 0 24 24" fill="none"><rect x="5" y="3" width="14" height="18" rx="2.5" stroke="currentColor" stroke-width="1.7"/><rect x="8" y="6" width="8" height="3.5" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="iconBell" viewBox="0 0 24 24" fill="none"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15L6 16Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="iconClock" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.2 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="iconCoins" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M14.6 9.3c-.5-.8-1.4-1.3-2.6-1.3-1.5 0-2.5.7-2.5 1.8 0 2.6 5.1 1.2 5.1 3.8 0 1.1-1.1 1.9-2.6 1.9-1.2 0-2.2-.5-2.7-1.4M12 6.5V8M12 16v1.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
   <symbol id="iconInfo" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5M12 8v.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
 </svg>
@@ -1264,6 +1316,26 @@
   </section>
 
   <!-- App features -->
+  <!-- Ekota services: click one to open its popup card -->
+  <section class="section band" id="services" aria-labelledby="svcTitle">
+    <div class="wrap">
+      <div class="section-head center">
+        <h2 id="svcTitle">একতা অ্যাপের সার্ভিস সমূহ</h2>
+        <p>যেকোনো সার্ভিসে ক্লিক করে সংক্ষেপে জেনে নিন</p>
+      </div>
+      <div class="qs-section-grid">
+        <div class="qs-panel-grid" data-plat="একতা অ্যাপ" role="group" aria-label="একতা অ্যাপের সার্ভিস">
+        <button type="button" class="qs-item" data-qs="e-register"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconUserPlus"/></svg></span><span class="label">রেফারার রেজিস্ট্রেশন</span></button>
+        <button type="button" class="qs-item" data-qs="e-lead"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#qsRefer"/></svg></span><span class="label">লিড জমা</span></button>
+        <button type="button" class="qs-item" data-qs="e-status"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconCheck"/></svg></span><span class="label">লিড স্ট্যাটাস</span></button>
+        <button type="button" class="qs-item" data-qs="e-comm"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconCoins"/></svg></span><span class="label">কমিশন</span></button>
+        <button type="button" class="qs-item" data-qs="e-notif"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconBell"/></svg></span><span class="label">নোটিফিকেশন</span></button>
+        <button type="button" class="qs-item" data-qs="e-profile"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconUsers"/></svg></span><span class="label">প্রোফাইল</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section wrap" id="features" aria-labelledby="featTitle">
     <div class="section-head center">
       <h2 id="featTitle">একতা অ্যাপে যা যা পাবেন</h2>
@@ -1562,6 +1634,81 @@
       if(img.complete) done(); else img.addEventListener('load', done);
     });
   })();
+</script>
+<script>
+/* Ekota services: click a service to open its popup card (picture, short info, link to details) */
+(function(){
+  var D = {"e-register": {"t": "রেফারার রেজিস্ট্রেশন", "d": "একতা অ্যাপে রেফারার হিসেবে যুক্ত হওয়ার প্রথম ধাপ। জাতীয় পরিচয়পত্র নম্বর, ঠিকানা ও বিকাশ ওয়ালেট নম্বর দিয়ে নিবন্ধন সম্পন্ন করুন।", "p": ["ওটিপি দিয়ে লগ ইন", "এরিয়া ম্যানেজারের অনুমোদন", "সঠিক বিকাশ নম্বর জরুরি"], "l": "ekota.html#how-it-works", "c": "#A80062", "b": "#FDEEF6", "g": "iconUserPlus", "f": ["iconCheck", "iconWallet", "iconShield"], "i": ""}, "e-lead": {"t": "লিড জমা", "d": "আপনার পরিচিত যোগ্য মানুষকে ব্র্যাকের ঋণ সেবার জন্য সুপারিশ করুন, তাঁর তথ্য ও ছবি দিয়ে।", "p": ["তথ্য পূরণ করে “জমা দিন”", "ছবি সংযুক্ত বা তখনই তুলুন", "অনুমোদনের পর লিড দেওয়া যায়"], "l": "ekota.html?tab=1#features", "c": "#6B2F8F", "b": "#F3EAFA", "g": "qsRefer", "f": ["iconUsers", "iconCheck", "iconBell"], "i": ""}, "e-status": {"t": "লিড স্ট্যাটাস", "d": "জমা দেওয়া প্রতিটি লিড এখন কোন অবস্থায় আছে, এক জায়গায় দেখে নিন।", "p": ["পেন্ডিং, সফল ও বাতিল ট্যাব", "তারিখ বেছে দেখার সুবিধা"], "l": "ekota.html?tab=2#features", "c": "#0A6F65", "b": "#E4F5F2", "g": "iconCheck", "f": ["iconClock", "iconUsers", "iconBell"], "i": ""}, "e-comm": {"t": "কমিশন", "d": "সফল প্রতিটি লিডের কমিশনের হিসাব একতা অ্যাপেই দেখুন, মাসিক ও বাৎসরিক বিবরণীসহ।", "p": ["মোট ও প্রাপ্ত কমিশন", "মাসিক বিবরণী", "বাৎসরিক বিবরণী"], "l": "ekota.html?tab=3#features", "c": "#8A5200", "b": "#FFF1D6", "g": "iconCoins", "f": ["iconWallet", "iconCheck", "iconCalc"], "i": ""}, "e-notif": {"t": "নোটিফিকেশন", "d": "লিড ও কমিশনের সব আপডেট এক জায়গায়, হোমপেজের নোটিফিকেশন আইকনেই।", "p": ["প্রতিটিতে ক্লিক করে বিস্তারিত"], "l": "ekota.html?tab=4#features", "c": "#2255C4", "b": "#E7EEFD", "g": "iconBell", "f": ["iconCheck", "iconCoins", "iconClock"], "i": ""}, "e-profile": {"t": "প্রোফাইল", "d": "নিজের তথ্য ও যোগাযোগের সব ব্যবস্থা প্রোফাইলেই পাবেন।", "p": ["নিজের ছবি আপলোড", "যোগাযোগের সব তথ্য এক জায়গায়"], "l": "ekota.html?tab=5#features", "c": "#6B2F8F", "b": "#F3EAFA", "g": "iconUsers", "f": ["iconUserPlus", "iconShield", "iconCheck"], "i": ""}};
+  function art(s){
+      var c = s.c, b = s.b;
+      var fl = s.f.map(function(n, i){
+        var x = [36,200,204][i], y = [46,72,142][i];
+        return '<g class="qs-fl" style="animation-delay:' + (i * .6) + 's"><circle cx="' + x + '" cy="' + y + '" r="17" fill="#fff" stroke="' + c + '" stroke-opacity=".25" stroke-width="2"/><svg x="' + (x - 9) + '" y="' + (y - 9) + '" width="18" height="18" style="color:' + c + '"><use href="#' + n + '"/></svg></g>';
+      }).join('');
+      var star = function(x, y, d){ return '<path class="qs-tw" style="animation-delay:' + d + 's" d="M' + x + ' ' + (y - 7) + 'L' + (x + 2) + ' ' + (y - 2) + 'L' + (x + 7) + ' ' + y + 'L' + (x + 2) + ' ' + (y + 2) + 'L' + x + ' ' + (y + 7) + 'L' + (x - 2) + ' ' + (y + 2) + 'L' + (x - 7) + ' ' + y + 'L' + (x - 2) + ' ' + (y - 2) + 'Z" fill="' + c + '"/>'; };
+      return '<svg viewBox="0 0 240 200" role="img" aria-label="' + s.t + '">'
+        + '<circle class="qs-bl" cx="120" cy="100" r="86" fill="#fff" opacity=".65"/><circle cx="52" cy="168" r="9" fill="' + c + '" opacity=".18"/><circle cx="190" cy="26" r="6" fill="' + c + '" opacity=".25"/>'
+        + '<rect x="84" y="14" width="72" height="162" rx="15" fill="#fff" stroke="' + c + '" stroke-width="3"/><rect x="106" y="20" width="28" height="5" rx="2.5" fill="' + b + '"/>'
+        + '<rect x="91" y="32" width="58" height="26" rx="8" fill="' + b + '"/><circle cx="120" cy="92" r="22" fill="' + c + '"/><svg x="107" y="79" width="26" height="26" style="color:#fff"><use href="#' + s.g + '"/></svg>'
+        + '<rect x="98" y="126" width="44" height="7" rx="3.5" fill="' + b + '"/><rect x="106" y="140" width="28" height="7" rx="3.5" fill="' + b + '"/><rect x="99" y="156" width="42" height="11" rx="5.5" fill="' + c + '" opacity=".85"/>'
+        + fl + star(54, 118, 0) + star(188, 30, .9) + star(176, 172, 1.5) + '</svg>';
+    }
+  var modal = document.createElement('div');
+  modal.className = 'qs-modal';
+  modal.hidden = true;
+  modal.innerHTML = '<div class="qs-card" role="dialog" aria-modal="true" aria-live="polite"><button type="button" class="qs-x" aria-label="বন্ধ করুন"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="qs-inner"></div></div>';
+  document.body.appendChild(modal);
+  var card = modal.firstChild, inner = card.querySelector('.qs-inner'), closeBtn = card.querySelector('.qs-x'), opener = null;
+  function openCard(it){
+    var s = D[it.dataset.qs], plat = it.closest('[data-plat]').dataset.plat;
+    opener = it;
+    card.style.setProperty('--qc', s.c);
+    card.style.setProperty('--qb', s.b);
+    card.setAttribute('aria-label', s.t);
+    inner.innerHTML = '<div class="qs-art">' + (s.i ? '<img src="' + s.i + '" alt="' + s.t + '" loading="lazy">' : art(s)) + '</div>'
+      + '<div class="qs-body"><span class="qs-tag">' + plat + '</span><h3>' + s.t + '</h3><p>' + s.d + '</p>'
+      + '<ul class="qs-pts">' + s.p.map(function(p){ return '<li>' + p + '</li>'; }).join('') + '</ul>'
+      + '<a class="qs-go" href="' + s.l + '">বিস্তারিত দেখুন <svg width="16" height="16" aria-hidden="true"><use href="#arrowRight"/></svg></a></div>';
+    modal.hidden = false;
+    document.body.classList.add('qs-open');
+    card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+    closeBtn.focus();
+  }
+  function closeCard(focusBack){
+    if(modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('qs-open');
+    if(focusBack !== false && opener) opener.focus();
+  }
+  /* "বিস্তারিত দেখুন" stays on this page: opens the matching app tab (or section) and scrolls to it */
+  inner.addEventListener('click', function(e){
+    var a = e.target.closest('a.qs-go'); if(!a) return;
+    e.preventDefault();
+    var u = new URL(a.getAttribute('href'), location.href);
+    var n = parseInt(u.searchParams.get('tab'), 10);
+    var target = u.hash ? document.querySelector(u.hash) : null;
+    closeCard(false);
+    var tb = n > 0 ? document.getElementById('tab-' + n) : null;
+    if(tb) tb.click();
+    if(target) target.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+  });
+  document.querySelectorAll('[data-qs]').forEach(function(it){
+    it.setAttribute('aria-haspopup', 'dialog');
+    it.addEventListener('click', function(){ openCard(it); });
+  });
+  closeBtn.addEventListener('click', function(){ closeCard(); });
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeCard(); });
+  document.addEventListener('keydown', function(e){
+    if(modal.hidden) return;
+    if(e.key === 'Escape'){ closeCard(); return; }
+    if(e.key === 'Tab'){
+      var f = card.querySelectorAll('button, a[href]');
+      var first = f[0], last = f[f.length - 1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+})();
 </script>
 <script id="motion-js">
 (function(){

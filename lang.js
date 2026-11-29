@@ -545,6 +545,9 @@
 "ইচ্ছা ও সামর্থ্য অনুযায়ী জমা ও উত্তোলনের সুযোগ, বার্ষিক ৬% হারে লাভসহ।": "Deposit and withdraw according to your wish and means, with 6% annual profit.",
 "একসাথে বা মাসে মাসে জমা রেখে লাভের সুযোগ দেয় এমন চার ধরনের সঞ্চয় প্রকল্প।": "Four types of savings schemes that let you earn by depositing a lump sum or monthly.",
 "সাধারণ ও বিশেষ, দুই ধরনের সঞ্চয় সেবা ডিসিএস-এর মাধ্যমে নেওয়া যায়।": "Two types of savings services, general and special, are available through DCS.",
+"একতা অ্যাপের সার্ভিস সমূহ": "Ekota app services",
+"আগামী অ্যাপের সার্ভিস সমূহ": "Agami app services",
+"যেকোনো সার্ভিসে ক্লিক করে সংক্ষেপে জেনে নিন": "Tap any service to get a quick overview",
 };
   var KEY = 'mfLang';
   var ATTRS = ['alt','aria-label','placeholder','title','data-plat','aria-roledescription'];

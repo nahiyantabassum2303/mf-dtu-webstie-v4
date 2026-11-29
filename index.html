@@ -643,6 +643,20 @@ body.qs-open{overflow:hidden;}
   .qs-toggle-text strong{font-size:var(--fs-base);}
   .qs-toggle-text small, .qs-toggle-chev{display:none;}
   .qs-stage{min-height:0; padding:14px;}
+.qs-links{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-top:24px;}
+.qs-links .qs-toggle{text-decoration:none; color:var(--ink);}
+.qs-links .qs-toggle:hover, .qs-links .qs-toggle:focus-visible{background:var(--pink-50); border-color:var(--pink-600); box-shadow:var(--shadow-1); transform:translateY(-2px);}
+.qs-links .qs-toggle:hover .qs-toggle-tile, .qs-links .qs-toggle:focus-visible .qs-toggle-tile{background:var(--pink-600); color:#fff;}
+.qs-links .qs-toggle:hover .qs-toggle-chev, .qs-links .qs-toggle:focus-visible .qs-toggle-chev{color:var(--pink-700); transform:translateX(3px);}
+@media (max-width:720px){
+  .qs-links{grid-template-columns:1fr; gap:12px;}
+  .qs-links .qs-toggle{width:100%; padding:14px 18px; gap:16px;}
+  .qs-links .qs-toggle-tile{width:48px; height:48px; border-radius:14px;}
+  .qs-links .qs-toggle-tile svg{width:24px; height:24px;}
+  .qs-links .qs-toggle-text strong{font-size:var(--fs-md);}
+  .qs-links .qs-toggle-text small, .qs-links .qs-toggle-chev{display:inline;}
+  .qs-links .qs-toggle-text small{display:block;}
+}
 }
 
   /* =========================================================
@@ -1341,57 +1355,23 @@ body.qs-open{overflow:hidden;}
     <div class="section-head" style="text-align:center; border-bottom:1px solid var(--line); padding-bottom:20px;">
       <h2 id="qsTitle" style="font-size:var(--fs-md);">MF Digital Transformation Unit-এর আরও সার্ভিস সম্পর্কে জানুন</h2>
     </div>
-    <div class="qs-layout" data-qs-layout>
-  <div class="qs-nav">
-    <button class="qs-toggle is-active" type="button" id="qsEkotaBtn" data-qs-target="qsEkotaPanel" aria-expanded="true" aria-controls="qsEkotaPanel">
+    <div class="qs-links">
+    <a class="qs-toggle" href="ekota.html">
       <span class="qs-toggle-tile"><svg aria-hidden="true"><use href="#iconEkota"/></svg></span>
       <span class="qs-toggle-text"><strong>একতা</strong><small>অ্যাপ</small></span>
       <svg class="qs-toggle-chev" width="16" height="16" aria-hidden="true"><use href="#chevR"/></svg>
-    </button>
-    <button class="qs-toggle" type="button" id="qsAgamiBtn" data-qs-target="qsAgamiPanel" aria-expanded="false" aria-controls="qsAgamiPanel">
+    </a>
+    <a class="qs-toggle" href="agami.html">
       <span class="qs-toggle-tile"><svg aria-hidden="true"><use href="#iconAgami"/></svg></span>
       <span class="qs-toggle-text"><strong>আগামী</strong><small>অ্যাপ</small></span>
       <svg class="qs-toggle-chev" width="16" height="16" aria-hidden="true"><use href="#chevR"/></svg>
-    </button>
-    <button class="qs-toggle" type="button" id="qsDCSBtn" data-qs-target="qsDCSPanel" aria-expanded="false" aria-controls="qsDCSPanel">
+    </a>
+    <a class="qs-toggle" href="dcs.html">
       <span class="qs-toggle-tile"><svg aria-hidden="true"><use href="#iconDCS"/></svg></span>
       <span class="qs-toggle-text"><strong>DCS</strong><small>প্ল্যাটফর্ম</small></span>
       <svg class="qs-toggle-chev" width="16" height="16" aria-hidden="true"><use href="#chevR"/></svg>
-    </button>
-  </div>
-  <div class="qs-stage">
-    <div class="qs-panel" id="qsEkotaPanel" data-plat="একতা অ্যাপ" role="region" aria-labelledby="qsEkotaBtn">
-      <div class="qs-panel-grid">
-        <button type="button" class="qs-item" data-qs="e-register"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconUserPlus"/></svg></span><span class="label">রেফারার রেজিস্ট্রেশন</span></button>
-        <button type="button" class="qs-item" data-qs="e-lead"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#qsRefer"/></svg></span><span class="label">লিড জমা</span></button>
-        <button type="button" class="qs-item" data-qs="e-status"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconCheck"/></svg></span><span class="label">লিড স্ট্যাটাস</span></button>
-        <button type="button" class="qs-item" data-qs="e-comm"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconCoins"/></svg></span><span class="label">কমিশন</span></button>
-        <button type="button" class="qs-item" data-qs="e-notif"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconBell"/></svg></span><span class="label">নোটিফিকেশন</span></button>
-        <button type="button" class="qs-item" data-qs="e-profile"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconUsers"/></svg></span><span class="label">প্রোফাইল</span></button>
-      </div>
+    </a>
     </div>
-    <div class="qs-panel" id="qsAgamiPanel" data-plat="আগামী অ্যাপ" role="region" aria-labelledby="qsAgamiBtn" hidden>
-      <div class="qs-panel-grid">
-        <button type="button" class="qs-item" data-qs="a-loan"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconWallet"/></svg></span><span class="label">ঋণের তথ্য</span></button>
-        <button type="button" class="qs-item" data-qs="a-save"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#qsSaving"/></svg></span><span class="label">সঞ্চয় ও বিশেষ সঞ্চয়</span></button>
-        <button type="button" class="qs-item" data-qs="a-ins"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconShield"/></svg></span><span class="label">বিমা</span></button>
-        <button type="button" class="qs-item" data-qs="a-pay"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconClock"/></svg></span><span class="label">পেমেন্ট ইতিহাস</span></button>
-        <button type="button" class="qs-item" data-qs="a-calc"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconCalc"/></svg></span><span class="label">ক্যালকুলেটর</span></button>
-        <button type="button" class="qs-item" data-qs="a-apply"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#qsRefer"/></svg></span><span class="label">ঋণের আবেদন</span></button>
-        <button type="button" class="qs-item" data-qs="a-notif"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconBell"/></svg></span><span class="label">নোটিফিকেশন</span></button>
-        <button type="button" class="qs-item" data-qs="a-contact"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconMapPin"/></svg></span><span class="label">যোগাযোগ ও শাখা</span></button>
-      </div>
-    </div>
-    <div class="qs-panel" id="qsDCSPanel" data-plat="ডিসিএস প্ল্যাটফর্ম" role="region" aria-labelledby="qsDCSBtn" hidden>
-      <div class="qs-panel-grid">
-        <button type="button" class="qs-item" data-qs="d-loan"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconCoins"/></svg></span><span class="label">ঋণ</span></button>
-        <button type="button" class="qs-item" data-qs="d-ins"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconShield"/></svg></span><span class="label">বিমা</span></button>
-        <button type="button" class="qs-item" data-qs="d-save"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#qsSaving"/></svg></span><span class="label">সঞ্চয়</span></button>
-      </div>
-    </div>
-    <!-- DCS services: add a panel here (copy the structure of the panels above, id="qsDCSPanel"), then remove the "qs-empty" class from the DCS button -->
-  </div>
-</div>
   </section>
 
   <!-- Testimonials as proof -->
@@ -1765,91 +1745,6 @@ body.qs-open{overflow:hidden;}
   rNext.addEventListener('click', () => track.scrollBy({left: rStep(), behavior:smooth}));
   syncProgress();
 
-  /* ---------- Quick services: platform buttons (hover / focus / tap) show their services on the right ---------- */
-  (function initQsLayout(){
-    const layout = document.querySelector('[data-qs-layout]');
-    if(!layout) return;
-    const buttons = Array.from(layout.querySelectorAll('[data-qs-target]'));
-    const panels = Array.from(layout.querySelectorAll('.qs-panel'));
-    function show(btn){
-      if(btn.classList.contains('qs-empty')) return;   // no services yet
-      buttons.forEach((b) => {
-        const on = b === btn;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-expanded', String(on));
-      });
-      panels.forEach((p) => { p.hidden = p.id !== btn.dataset.qsTarget; });
-    }
-    buttons.forEach((btn) => {
-      btn.addEventListener('mouseenter', () => show(btn));   // stays open after the pointer leaves, so services can be clicked
-      btn.addEventListener('focus', () => show(btn));
-      btn.addEventListener('click', () => show(btn));
-    });
-  })();
-
-  /* ---------- Quick services: click a service to open its popup card (picture, short info, link to details) ---------- */
-  (function initQsCards(){
-    var D = {"e-register":{"t":"রেফারার রেজিস্ট্রেশন","d":"একতা অ্যাপে রেফারার হিসেবে যুক্ত হওয়ার প্রথম ধাপ। জাতীয় পরিচয়পত্র নম্বর, ঠিকানা ও বিকাশ ওয়ালেট নম্বর দিয়ে নিবন্ধন সম্পন্ন করুন।","p":["ওটিপি দিয়ে লগ ইন","এরিয়া ম্যানেজারের অনুমোদন","সঠিক বিকাশ নম্বর জরুরি"],"l":"ekota.html#how-it-works","c":"#A80062","b":"#FDEEF6","g":"iconUserPlus","f":["iconCheck","iconWallet","iconShield"],"i":""},"e-lead":{"t":"লিড জমা","d":"আপনার পরিচিত যোগ্য মানুষকে ব্র্যাকের ঋণ সেবার জন্য সুপারিশ করুন, তাঁর তথ্য ও ছবি দিয়ে।","p":["তথ্য পূরণ করে “জমা দিন”","ছবি সংযুক্ত বা তখনই তুলুন","অনুমোদনের পর লিড দেওয়া যায়"],"l":"ekota.html?tab=1#features","c":"#6B2F8F","b":"#F3EAFA","g":"qsRefer","f":["iconUsers","iconCheck","iconBell"],"i":""},"e-status":{"t":"লিড স্ট্যাটাস","d":"জমা দেওয়া প্রতিটি লিড এখন কোন অবস্থায় আছে, এক জায়গায় দেখে নিন।","p":["পেন্ডিং, সফল ও বাতিল ট্যাব","তারিখ বেছে দেখার সুবিধা"],"l":"ekota.html?tab=2#features","c":"#0A6F65","b":"#E4F5F2","g":"iconCheck","f":["iconClock","iconUsers","iconBell"],"i":""},"e-comm":{"t":"কমিশন","d":"সফল প্রতিটি লিডের কমিশনের হিসাব একতা অ্যাপেই দেখুন, মাসিক ও বাৎসরিক বিবরণীসহ।","p":["মোট ও প্রাপ্ত কমিশন","মাসিক বিবরণী","বাৎসরিক বিবরণী"],"l":"ekota.html?tab=3#features","c":"#8A5200","b":"#FFF1D6","g":"iconCoins","f":["iconWallet","iconCheck","iconCalc"],"i":""},"e-notif":{"t":"নোটিফিকেশন","d":"লিড ও কমিশনের সব আপডেট এক জায়গায়, হোমপেজের নোটিফিকেশন আইকনেই।","p":["প্রতিটিতে ক্লিক করে বিস্তারিত"],"l":"ekota.html?tab=4#features","c":"#2255C4","b":"#E7EEFD","g":"iconBell","f":["iconCheck","iconCoins","iconClock"],"i":""},"e-profile":{"t":"প্রোফাইল","d":"নিজের তথ্য ও যোগাযোগের সব ব্যবস্থা প্রোফাইলেই পাবেন।","p":["নিজের ছবি আপলোড","যোগাযোগের সব তথ্য এক জায়গায়"],"l":"ekota.html?tab=5#features","c":"#6B2F8F","b":"#F3EAFA","g":"iconUsers","f":["iconUserPlus","iconShield","iconCheck"],"i":""},"a-loan":{"t":"ঋণের তথ্য","d":"চলতি ঋণের কার্ড, কিস্তি ও বকেয়ার হিসাব হাতের মুঠোয়।","p":["একাধিক ঋণে একাধিক কার্ড","বকেয়া ক্যালকুলেটর","অর্থ প্রদানের ইতিহাস"],"l":"agami.html?tab=1#app-tour","c":"#A80062","b":"#FDEEF6","g":"iconWallet","f":["iconCoins","iconClock","iconCalc"],"i":""},"a-save":{"t":"সঞ্চয় ও বিশেষ সঞ্চয়","d":"সাধারণ ও বিশেষ সঞ্চয়ের জমার হিসাব দেখুন।","p":["কার্ডে ট্যাপ করে বিস্তারিত","বিগত মাসের পেমেন্ট ইতিহাস"],"l":"agami.html?tab=2#app-tour","c":"#0A6F65","b":"#E4F5F2","g":"qsSaving","f":["iconCoins","iconCheck","iconClock"],"i":""},"a-ins":{"t":"বিমা","d":"বিমার ধরণ, প্রিমিয়াম ও পলিসি শেষের তারিখ জেনে নিন।","p":["প্রিমিয়াম দেওয়া হয়েছে কি না","ঋণ নিরাপত্তা বিমা"],"l":"agami.html?tab=3#app-tour","c":"#2255C4","b":"#E7EEFD","g":"iconShield","f":["iconCheck","iconClock","iconWallet"],"i":""},"a-pay":{"t":"পেমেন্ট ইতিহাস","d":"ক্যাশ, বিকাশ ও শিডিউল মিস, সব লেনদেনের ইতিহাস।","p":["ক্যাশ ও বিকাশ","শিডিউল মিস","তারিখ অনুযায়ী দেখুন"],"l":"agami.html?tab=1#app-tour","c":"#8A5200","b":"#FFF1D6","g":"iconClock","f":["iconCoins","iconCheck","iconWallet"],"i":""},"a-calc":{"t":"ক্যালকুলেটর","d":"মাসিক কিস্তি, ডিপিএস ও বকেয়া ঋণের হিসাব নিজেই করুন।","p":["ঋণ ও ডিপিএস","মাসিক মুনাফা সঞ্চয়","ব্র্যাকের ইন্টারেস্ট রেট অনুযায়ী"],"l":"agami.html?tab=5#app-tour","c":"#6B2F8F","b":"#F3EAFA","g":"iconCalc","f":["iconCoins","iconCheck","iconWallet"],"i":""},"a-apply":{"t":"ঋণের আবেদন","d":"প্রোডাক্ট দেখে, যোগ্যতা জেনে ঋণের আবেদন শুরু করুন।","p":["সব ঋণ, সঞ্চয় ও বিমার তথ্য","ঋণ ক্যালকুলেটরে কিস্তির হিসাব"],"l":"agami.html?tab=4#app-tour","c":"#A80062","b":"#FDEEF6","g":"qsRefer","f":["iconCalc","iconCheck","iconCoins"],"i":""},"a-notif":{"t":"নোটিফিকেশন","d":"কিস্তি বা সঞ্চয় জমা হলেই জানিয়ে দেয়।","p":["গত ৬ মাসের লেনদেন","জমার সব নোটিফিকেশন"],"l":"agami.html?tab=6#app-tour","c":"#2255C4","b":"#E7EEFD","g":"iconBell","f":["iconCheck","iconCoins","iconClock"],"i":""},"a-contact":{"t":"যোগাযোগ ও শাখা","d":"সহায়তার নম্বর ও গুগল ম্যাপে কাছের ব্র্যাক শাখা।","p":["সরাসরি ফোন করা যায়","নিকটবর্তী শাখা গুগল ম্যাপে"],"l":"agami.html?tab=7#app-tour","c":"#0A6F65","b":"#E4F5F2","g":"iconMapPin","f":["iconUsers","iconCheck","iconBell"],"i":""},"d-loan":{"t":"ঋণ","d":"ডিসিএস-এর মাধ্যমে ছয় ধরনের ঋণ সেবা নেওয়া যায়, পরিবার, ব্যবসায়ী ও প্রবাসীদের প্রয়োজন অনুযায়ী।","p":["সাধারণ লোন","প্রত্যাশা লোন","ব্যবসা/ট্রেড লোন","মাইগ্রেশন লোন","রেমিট্যান্স লোন","নির্ভরতা লোন"],"l":"dcs.html#services","c":"#A80062","b":"#FDEEF6","g":"iconCoins","f":["iconWallet","iconUsers","iconCheck"],"i":""},"d-ins":{"t":"বিমা","d":"ঋণগ্রহীতা, কৃষক ও গবাদিপ্রাণী পালনকারীদের আর্থিক সুরক্ষার জন্য তিন ধরনের বিমা।","p":["ঋণ নিরাপত্তা বিমা","শস্যনিরাপত্তা বিমা","গবাদিপ্রাণি নিরাপত্তা বিমা"],"l":"dcs.html#services","c":"#2255C4","b":"#E7EEFD","g":"iconShield","f":["iconCoins","iconCheck","iconUsers"],"i":""},"d-save":{"t":"সঞ্চয়","d":"সাধারণ ও বিশেষ, দুই ধরনের সঞ্চয় সেবা ডিসিএস-এর মাধ্যমে নেওয়া যায়।","p":["সাধারণ বা পাসবই সঞ্চয়","আমার হিসাব সঞ্চয়","এককালীন স্থায়ী সঞ্চয় প্রকল্প","ডিপিএস (নিয়মিত মাসিক জমা)","মাসিক মুনাফা ভিত্তিক সঞ্চয় প্রকল্প","মানিপ্ল্যান্ট সঞ্চয় প্রকল্প"],"l":"dcs.html#services","c":"#0A6F65","b":"#E4F5F2","g":"qsSaving","f":["iconCoins","iconClock","iconCheck"],"i":""}};
-    // To use a real photo instead of the drawn picture, set "i" for that service, e.g. "assets/qs-referrer.jpg".
-    function art(s){
-      var c = s.c, b = s.b;
-      var fl = s.f.map(function(n, i){
-        var x = [36,200,204][i], y = [46,72,142][i];
-        return '<g class="qs-fl" style="animation-delay:' + (i * .6) + 's"><circle cx="' + x + '" cy="' + y + '" r="17" fill="#fff" stroke="' + c + '" stroke-opacity=".25" stroke-width="2"/><svg x="' + (x - 9) + '" y="' + (y - 9) + '" width="18" height="18" style="color:' + c + '"><use href="#' + n + '"/></svg></g>';
-      }).join('');
-      var star = function(x, y, d){ return '<path class="qs-tw" style="animation-delay:' + d + 's" d="M' + x + ' ' + (y - 7) + 'L' + (x + 2) + ' ' + (y - 2) + 'L' + (x + 7) + ' ' + y + 'L' + (x + 2) + ' ' + (y + 2) + 'L' + x + ' ' + (y + 7) + 'L' + (x - 2) + ' ' + (y + 2) + 'L' + (x - 7) + ' ' + y + 'L' + (x - 2) + ' ' + (y - 2) + 'Z" fill="' + c + '"/>'; };
-      return '<svg viewBox="0 0 240 200" role="img" aria-label="' + s.t + '">'
-        + '<circle class="qs-bl" cx="120" cy="100" r="86" fill="#fff" opacity=".65"/><circle cx="52" cy="168" r="9" fill="' + c + '" opacity=".18"/><circle cx="190" cy="26" r="6" fill="' + c + '" opacity=".25"/>'
-        + '<rect x="84" y="14" width="72" height="162" rx="15" fill="#fff" stroke="' + c + '" stroke-width="3"/><rect x="106" y="20" width="28" height="5" rx="2.5" fill="' + b + '"/>'
-        + '<rect x="91" y="32" width="58" height="26" rx="8" fill="' + b + '"/><circle cx="120" cy="92" r="22" fill="' + c + '"/><svg x="107" y="79" width="26" height="26" style="color:#fff"><use href="#' + s.g + '"/></svg>'
-        + '<rect x="98" y="126" width="44" height="7" rx="3.5" fill="' + b + '"/><rect x="106" y="140" width="28" height="7" rx="3.5" fill="' + b + '"/><rect x="99" y="156" width="42" height="11" rx="5.5" fill="' + c + '" opacity=".85"/>'
-        + fl + star(54, 118, 0) + star(188, 30, .9) + star(176, 172, 1.5) + '</svg>';
-    }
-    var modal = document.createElement('div');
-    modal.className = 'qs-modal';
-    modal.hidden = true;
-    modal.innerHTML = '<div class="qs-card" role="dialog" aria-modal="true" aria-live="polite"><button type="button" class="qs-x" aria-label="বন্ধ করুন"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="qs-inner"></div></div>';
-    document.body.appendChild(modal);
-    var card = modal.firstChild, inner = card.querySelector('.qs-inner'), closeBtn = card.querySelector('.qs-x'), opener = null;
-    function openCard(it){
-      var s = D[it.dataset.qs], plat = it.closest('.qs-panel').dataset.plat;
-      opener = it;
-      card.style.setProperty('--qc', s.c);
-      card.style.setProperty('--qb', s.b);
-      card.setAttribute('aria-label', s.t);
-      inner.innerHTML = '<div class="qs-art">' + (s.i ? '<img src="' + s.i + '" alt="' + s.t + '" loading="lazy">' : art(s)) + '</div>'
-        + '<div class="qs-body"><span class="qs-tag">' + plat + '</span><h3>' + s.t + '</h3><p>' + s.d + '</p>'
-        + '<ul class="qs-pts">' + s.p.map(function(p){ return '<li>' + p + '</li>'; }).join('') + '</ul>'
-        + '<a class="qs-go" href="' + s.l + '">বিস্তারিত দেখুন <svg width="16" height="16" aria-hidden="true"><use href="#arrowRight"/></svg></a></div>';
-      modal.hidden = false;
-      document.body.classList.add('qs-open');
-      card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
-      closeBtn.focus();
-    }
-    function closeCard(){
-      if(modal.hidden) return;
-      modal.hidden = true;
-      document.body.classList.remove('qs-open');
-      if(opener) opener.focus();
-    }
-    document.querySelectorAll('[data-qs]').forEach(function(it){
-      it.setAttribute('aria-haspopup', 'dialog');
-      it.addEventListener('click', function(){ openCard(it); });
-    });
-    closeBtn.addEventListener('click', closeCard);
-    modal.addEventListener('click', function(e){ if(e.target === modal) closeCard(); });
-    document.addEventListener('keydown', function(e){
-      if(modal.hidden) return;
-      if(e.key === 'Escape'){ closeCard(); return; }
-      if(e.key === 'Tab'){   // keep focus inside the popup
-        var f = card.querySelectorAll('button, a[href]');
-        var first = f[0], last = f[f.length - 1];
-        if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
-        else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
-      }
-    });
-  })();
-
   /* ---------- Quick services: prev/next scroll ---------- */
   const qsIcons = document.getElementById('qsIcons');
   const qsPrev = document.getElementById('qsPrev');
@@ -1875,7 +1770,7 @@ body.qs-open{overflow:hidden;}
     '.split-copy', '.split-media', '.cta-card', '.callout', '.def-box',
     '.tabs', '.store-badges',
     '.testi-track', '.reviews-head', '.reviews-track', '.branch-card',
-    '.platform-slideshow', '.qs-layout',
+    '.platform-slideshow', '.qs-links',
     '.footer-top', '.footer-main > *', '.footer-bottom'
   ].join(',');
   // never touch things that already animate themselves (carousels, tab panels, menus)
