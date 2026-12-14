@@ -154,8 +154,10 @@ try{(function(){
   }
 
   var targets = [];
-  var hero = document.querySelector('.hero-band, .about-banner');
-  if(hero){ var s1 = make('hero'); hero.insertBefore(s1, hero.firstChild); targets.push({el:s1, delay:700, replay:false}); }
+  /* every hero / banner on the page gets its own stitch (the home page has both a story banner and a hero) */
+  Array.prototype.forEach.call(document.querySelectorAll('.hero-band, .about-banner'), function(hero, i){
+    var s1 = make('hero'); hero.insertBefore(s1, hero.firstChild); targets.push({el:s1, delay:700 + i * 300, replay:false});
+  });
 
   var footer = document.querySelector('.site-footer');
   if(footer){

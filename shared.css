@@ -208,6 +208,12 @@ nav.primary > a:hover,
     display:flex; align-items:center; justify-content:center;
     background:var(--pink-50); color:var(--pink-700);
   }
+/* official platform logos inside the dropdown cards */
+.prod-icon.has-logo{background:#fff; border:1px solid var(--line); padding:5px; overflow:hidden;}
+.prod-icon.has-logo img{display:block; width:100%; height:100%; object-fit:contain;}
+.prod-icon.has-logo svg{display:none;}
+.prod-icon.has-logo:not(:has(img)){background:var(--pink-50); border-color:transparent; padding:0;}
+.prod-icon.has-logo:not(:has(img)) svg{display:block;}
 .prod-copy .name{display:block; font-size:var(--fs-base); font-weight:600; line-height:1.3;}
 .prod-copy .desc{display:block; font-size:var(--fs-sm); color:var(--ink-soft); line-height:1.4;}
 /* =========================================================
@@ -225,9 +231,9 @@ nav.primary > a:hover,
     body:has(.products.open #menuDigital)::after{opacity:1;}
 
     #menuDigital{
-      width:min(640px, 92vw);
+      width:min(460px, 92vw);
       padding:20px 18px 18px;
-      display:grid; grid-template-columns:repeat(3, 1fr); gap:14px;
+      display:grid; grid-template-columns:repeat(2, 1fr); gap:14px;
       overflow:hidden;
       border:none;
       transform-origin:top right;
@@ -260,7 +266,7 @@ nav.primary > a:hover,
     }
     .products.open #menuDigital .mega-title{opacity:1; transform:none; transition:opacity .4s ease .1s, transform .4s ease .1s;}
 
-    /* the three cards */
+    /* the platform cards */
     #menuDigital .prod-link{
       position:relative; overflow:hidden;
       flex-direction:column; align-items:flex-start; gap:16px;
@@ -293,6 +299,8 @@ nav.primary > a:hover,
       transform:scale(.3) rotate(-18deg); opacity:0;
     }
     #menuDigital .prod-icon svg{width:24px; height:24px;}
+    #menuDigital .prod-icon.has-logo{width:56px; height:56px; padding:8px;}
+    #menuDigital .prod-icon.has-logo:not(:has(img)){padding:0;}
     .products.open #menuDigital .prod-icon{
       opacity:1; transform:none;
       transition:transform .7s cubic-bezier(.34,1.8,.64,1) calc(var(--d) + .12s), opacity .3s ease calc(var(--d) + .12s),
@@ -332,6 +340,8 @@ nav.primary > a:hover,
       transform:rotate(-6deg) scale(1.1); animation:none;
       transition:transform .35s cubic-bezier(.34,1.8,.64,1), background .25s ease, color .25s ease;
     }
+    .products.open #menuDigital .prod-link:hover .prod-icon.has-logo{background:#fff; color:inherit; border-color:var(--pink);}
+    .products.open #menuDigital .prod-link:hover .prod-icon.has-logo:not(:has(img)){background:linear-gradient(160deg,#F0269B,#C90065); color:#fff; border-color:transparent;}
     #menuDigital .prod-link:hover .prod-go{background:var(--pink-600); color:#fff; transform:translateX(3px);}
   }
 @media (min-width:901px) and (prefers-reduced-motion:reduce){

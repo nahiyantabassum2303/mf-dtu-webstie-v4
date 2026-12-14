@@ -14,18 +14,6 @@
 .stat-pill p{font-size:var(--fs-sm); line-height:1.55; color:var(--ink-soft); min-height:calc(2 * 1.55 * var(--fs-sm));}
 .card .quote p{font-size:var(--fs-md); font-weight:600; line-height:1.4; text-shadow:0 1px 6px rgba(0,0,0,.35);}
 .card .quote small{margin-top:auto; font-size:var(--fs-sm); color:rgba(255,255,255,.92);}
-.ps-icon-tile.has-logo{
-    background:#fff; padding:20px;
-    border:1px solid var(--pink-50);
-    box-shadow:0 16px 30px -14px rgba(201,0,101,.28);
-  }
-.ps-icon-tile.has-logo img{width:100%; height:100%; object-fit:contain; display:block;}
-.ps-copy p{font-size:var(--fs-md); line-height:1.6; color:var(--ink-soft); max-width:46ch;}
-.ps-intro p{font-size:var(--fs-md); line-height:1.6; color:var(--ink-soft); max-width:52ch; margin-bottom:28px;}
-.ps-mini{display:flex; flex-direction:column; align-items:center; gap:8px; width:84px;}
-.ps-mini-tile.has-logo{width:72px; height:72px; background:#fff; padding:10px; border:1px solid var(--pink-50); box-shadow:0 8px 18px -10px rgba(201,0,101,.3);}
-.ps-mini-tile.has-logo img{width:100%; height:100%; object-fit:contain; display:block;}
-.ps-mini small{font-size:var(--fs-sm); font-weight:600; color:var(--ink); text-align:center; line-height:1.3;}
 /* Quick services: platform buttons on the left, that platform's services side by side on the right */
 .qs-layout{display:grid; grid-template-columns:minmax(220px, 300px) 1fr; gap:24px; align-items:stretch; margin-top:24px;}
 .qs-nav{display:flex; flex-direction:column; gap:12px;}
@@ -245,12 +233,6 @@ body.qs-open{overflow:hidden;}
     .testi-track::-webkit-scrollbar{display:none;}
     .testi-track .card{flex:0 0 min(72vw, 280px); scroll-snap-align:start;}
 
-    .ps-slide{flex-direction:column; text-align:center; gap:20px; min-height:420px;}
-    .ps-copy p{max-width:none;}
-    .ps-icon-tile{width:120px; height:120px; border-radius:26px;}
-    .ps-icon-tile svg{width:50px; height:50px;}
-    .ps-icon-tile.has-logo{padding:16px;}
-    .ps-intro-icons{gap:24px;}
     .stats-grid{grid-template-columns:repeat(2, 1fr);}
 
     .mobile-cta{display:flex;}
@@ -365,6 +347,75 @@ body{ overflow-x:clip; }
 .cc-ring i{display:block;width:100%;height:100%;border-radius:50%;background:inherit;transition:transform .25s ease}
 .cc-ring.is-hover i{transform:scale(1.5)}
 .cc-ring.is-down i{transform:scale(.8)}
+/* ---------- Home banner (story) ---------- */
+.img-frame{position:relative; overflow:hidden; background:var(--ph-bg); display:flex; align-items:center; justify-content:center;}
+.img-frame img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; z-index:2;}
+.img-frame.has-img .ph-watermark, .img-frame.has-img .ph-label{display:none;}
+.img-frame .ph-watermark{position:relative; z-index:0; width:26%; max-width:72px; color:#B7A6AF; opacity:.7;}
+.img-frame .ph-label{position:absolute; left:0; right:0; bottom:10px; z-index:1; text-align:center; font-size:.75rem; color:#8A7982; padding-inline:8px; word-break:break-all;}
+.about-banner{
+    position:relative; overflow:hidden;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 72px, rgba(0,0,0,.035) 72px 144px),
+      linear-gradient(100deg, #C2C6C9 0%, #A9AEB2 55%, #80878C 100%);
+    padding:clamp(120px, 14vw, 168px) 0 clamp(56px, 7vw, 96px);
+    min-height:clamp(400px, 34vw, 460px);
+    display:flex; align-items:center;
+  }
+.about-banner .banner-inner{position:relative; z-index:2; width:100%;}
+.banner-copy{max-width:min(720px, 50%);}
+/* the banner reserves the height of the longer language (see data-lang-sizer in lang.js), so it is the same size in Bangla and English */
+.about-banner .banner-inner{display:grid;}
+.about-banner .banner-inner > *{grid-area:1 / 1; align-self:center; min-width:0;}
+.banner-copy[data-ghost]{visibility:hidden; pointer-events:none;}
+.banner-copy[data-ghost], .banner-copy[data-ghost] *{animation:none !important;}
+.banner-kicker{display:block; font-size:clamp(1.5rem, 2.8vw, 2rem); font-weight:700; line-height:1.3; color:var(--pink-700); margin-bottom:12px;}
+.banner-title{font-size:clamp(1.375rem, 2.4vw, 1.75rem); font-weight:600; line-height:1.4; color:var(--ink); margin-bottom:14px;}
+.banner-lead{font-size:clamp(1rem, 1.35vw, 1.1875rem); line-height:1.75; color:var(--ink);}
+/* photo is sized by the banner HEIGHT (so the face stays a sensible size) and pinned to the right edge */
+.banner-photo{
+    position:absolute; z-index:1; top:0; right:0; bottom:0;
+    min-width:min(44vw, 560px); max-width:72%;
+    background:rgba(255,255,255,.25);
+    justify-content:flex-end;
+    -webkit-mask-image:linear-gradient(to right, transparent 0%, #000 34%);
+            mask-image:linear-gradient(to right, transparent 0%, #000 34%);
+  }
+.banner-photo.has-img{background:transparent;}
+.banner-photo img{position:relative; inset:auto; width:auto; max-width:100%; height:100%; object-fit:cover; object-position:right center; flex:0 0 auto;}
+.banner-photo .ph-label{left:auto; right:16px; text-align:right;}
+@media (max-width:820px){
+    .about-banner{display:block; padding-bottom:0; min-height:0;}
+    .banner-copy{max-width:none;}
+    .banner-inner{padding-bottom:32px;}
+    .banner-photo{
+      position:relative; inset:auto; width:100%; max-width:none; min-width:0; height:300px;
+      justify-content:center;
+      -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 30%);
+              mask-image:linear-gradient(to bottom, transparent 0%, #000 30%);
+    }
+    .banner-photo img{width:100%; object-fit:cover; object-position:right center;}
+    .banner-photo .ph-label{left:0; right:0; text-align:center;}
+  }
+
+.about-banner > .stitch{ height:clamp(48px, 6vw, 80px); opacity:.7; }
+.stitch-divider .stitch{ position:absolute; inset:0 var(--gutter, 24px); width:calc(100% - 2 * var(--gutter, 24px)); height:100%; opacity:.55; }
+/* Text always sits above the photo and the stitch (the photo is z-index:1) */
+.about-banner > .banner-inner{ position:relative; z-index:3; }
+.about-banner > .banner-photo{ z-index:1; }
+.about-banner > .stitch{ z-index:0; }
+/* Keep the copy entirely clear of the photo on desktop: it stops at the photo's left edge (minus a small gap) */
+@media (min-width:821px){
+    .banner-copy{
+      max-width:min(720px, calc(100vw - min(44vw, 560px) - max(0px, (100vw - var(--wrap)) / 2) - var(--gutter) - 24px));
+    }
+  }
+/* home page: the banner is first, so the hero below it only needs normal top spacing */
+.about-banner + .hero-band{padding-top:clamp(48px, 6vw, 80px);}
+/* home hero: smaller portrait so it sits comfortably beside the text */
+@media (min-width:761px){
+  .hero-band .hero-photo{flex:0 1 320px; max-width:320px;}
+}
 </style>
 
 
@@ -379,15 +430,24 @@ body{ overflow-x:clip; }
 
 <main id="main">
 
+  <section class="about-banner" aria-labelledby="bannerTitle">
+    <div class="wrap banner-inner">
+      <div class="banner-copy" data-lang-sizer>
+        <span class="banner-kicker">আমাদের গল্প</span>
+        <h2 id="bannerTitle" class="banner-title">প্রযুক্তি দ্বারা মানুষের আর্থিক পথচলা আরও সহজ করা।</h2>
+        <p class="banner-lead">BRAC মাইক্রোফাইন্যান্স ডিজিটাল ট্রান্সফরমেশন ইউনিট গড়ে উঠেছে একটি সহজ বিশ্বাস থেকে - আর্থিক সেবা হতে হবে সবার নাগালের মধ্যে, স্বচ্ছ ও ঝামেলাহীন। প্রযুক্তি, ডিজাইন ও গ্রাহকের প্রকৃত অভিজ্ঞতা একসূত্রে গেঁথে আমরা এমন ডিজিটাল প্ল্যাটফর্ম তৈরি করি, যা গ্রাহক থেকে রেফারার - সবার প্রতিদিনের কাজকে সহজ করে। আমাদের কাছে ডিজিটাল মানে শুধু লেনদেন নয়; এর অর্থ আস্থা, সময়ের সাশ্রয় এবং মানুষের স্বপ্ন পূরণের সুযোগ।</p>
+      </div>
+    </div>
+    <!-- Banner image: assets/about-banner.png  -  scaled to the banner height and pinned right; keep a plain grey background on its left edge so it can fade into the banner -->
+    <div class="banner-photo img-frame"><img src="assets/about-banner.jpg" alt="" width="900" height="900" onerror="this.style.opacity=0"><svg class="ph-watermark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><use href="#imgIcon"/></svg><span class="ph-label">assets/about-banner.png</span></div>
+  </section>
+
   <!-- Hero: the unit's promise, not one app's pitch -->
   <section class="hero-band">
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <h1>ব্র্যাকের সব ডিজিটাল আর্থিক সেবা, এক জায়গায়</h1>
-        <p class="lead">সঞ্চয়, ঋণ, মাঠপর্যায়ের কার্যক্রম ও লেনদেন - একতা ও আগামী মিলিয়ে সম্পূর্ণ ডিজিটাল ইকোসিস্টেম।</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#download">সব সেবা দেখুন</a>
-        </div>
+        <p class="lead">সঞ্চয়, ঋণ, বিমা ও রেফারেল নিয়ে ব্র্যাকের ডিজিটাল ইকোসিস্টেম।</p>
       </div>
 
       <div class="hero-photo">
@@ -401,21 +461,21 @@ body{ overflow-x:clip; }
     <div class="stats-grid">
       <article class="stat-card">
         <div class="tile">
-          <div class="app-icon"><span class="app-brand">brac</span><span class="app-name">একতা</span></div>
-        </div>
-        <div class="stat-pill">
-          <strong>১ লক্ষ+</strong>
-          <p>একতা অ্যাপ ইতিমধ্যে ১ লক্ষেরও বেশিবার ডাউনলোড হয়েছে</p>
-        </div>
-      </article>
-
-      <article class="stat-card">
-        <div class="tile">
           <div class="app-icon"><span class="app-brand">brac</span><span class="app-name">আগামী</span></div>
         </div>
         <div class="stat-pill">
           <strong>২০ লক্ষ+</strong>
           <p>রেজিস্টার্ড আগামী ইউজার ২০ লক্ষেরও বেশি</p>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="tile">
+          <div class="app-icon"><span class="app-brand">brac</span><span class="app-name">একতা</span></div>
+        </div>
+        <div class="stat-pill">
+          <strong>১ লক্ষ+</strong>
+          <p>একতা অ্যাপ ইতিমধ্যে ১ লক্ষেরও বেশিবার ডাউনলোড হয়েছে</p>
         </div>
       </article>
 
@@ -429,59 +489,6 @@ body{ overflow-x:clip; }
         </div>
       </article>
     </div>
-  </section>
-
-  <!-- Platform overview: Ekota and Agami, as a slideshow -->
-  <section class="section wrap platforms-section" id="download" aria-labelledby="platformsTitle">
-    <div class="platform-slideshow" role="region" aria-roledescription="স্লাইডশো" aria-label="ডিজিটাল ট্রান্সফরমেশন ইউনিটের প্ল্যাটফর্ম">
-      <div class="ps-viewport">
-        <div class="ps-track" id="psTrack">
-
-          <article class="ps-slide ps-slide-intro">
-            <div class="ps-intro">
-              <span class="chip" style="margin-inline:auto;">MF Digital Transformation Unit</span>
-              <h3 id="platformsTitle">দুটি অ্যাপ, প্রতিটির আলাদা ভূমিকা</h3>
-              <p>গ্রাহক থেকে মাঠকর্মী - প্রত্যেকের জন্য আলাদা প্ল্যাটফর্ম, একসাথে কাজ করে সেবা পৌঁছে দিতে</p>
-              <div class="ps-intro-icons">
-                <span class="ps-mini"><span class="ps-mini-tile has-logo"><img src="assets/ekota-logo.png" alt="" loading="lazy"></span><small>একতা</small></span>
-                <span class="ps-mini"><span class="ps-mini-tile has-logo"><img src="assets/agami-logo.png" alt="" loading="lazy"></span><small>আগামী</small></span>
-              </div>
-            </div>
-          </article>
-
-          <article class="ps-slide">
-              <div class="ps-visual"><div class="ps-icon-tile has-logo"><img src="assets/ekota-logo.png" alt="Ekota logo"></div></div>
-              <div class="ps-copy">
-                <span class="ps-eyebrow">অ্যাপ</span>
-                <h3>একতা</h3>
-                <p>মাঠকর্মীদের জন্য ঋণ প্রস্তাব তৈরি ও ফলোআপের সহজ সমাধান</p>
-                <a class="link-more" href="ekota.html">একতা অ্যাপ সম্পর্কে জানুন <svg width="16" height="16" aria-hidden="true"><use href="#arrowRight"/></svg></a>
-              </div>
-            </article>
-
-            <article class="ps-slide">
-            <div class="ps-visual"><div class="ps-icon-tile has-logo"><img src="assets/agami-logo.png" alt="Agami logo"></div></div>
-            <div class="ps-copy">
-              <span class="ps-eyebrow">অ্যাপ</span>
-              <h3>আগামী</h3>
-              <p>গ্রাহকদের জন্য সঞ্চয়, ঋণ ও আর্থিক সেবা এক অ্যাপে</p>
-                <a class="link-more" href="agami.html">আগামী অ্যাপ সম্পর্কে জানুন <svg width="16" height="16" aria-hidden="true"><use href="#arrowRight"/></svg></a>
-            </div>
-          </article>
-
-</div>
-        </div>
-
-        <div class="ps-controls">
-          <button class="icon-btn" id="psPrev" type="button" aria-label="আগের প্ল্যাটফর্ম">
-            <svg width="16" height="16" aria-hidden="true"><use href="#chevL"/></svg>
-          </button>
-          <div class="ps-dots" id="psDots" role="tablist" aria-label="স্লাইড নির্বাচন করুন"></div>
-          <button class="icon-btn" id="psNext" type="button" aria-label="পরের প্ল্যাটফর্ম">
-            <svg width="16" height="16" aria-hidden="true"><use href="#chevR"/></svg>
-          </button>
-        </div>
-      </div>
   </section>
 
   <!-- Testimonials as proof -->
@@ -573,7 +580,7 @@ body{ overflow-x:clip; }
 <!-- Mobile sticky download bar -->
 <div class="mobile-cta">
   <span>আগামী অ্যাপ</span>
-  <a class="btn btn-primary" href="#download">ডাউনলোড</a>
+  <a class="btn btn-primary" href="agami.html#download">ডাউনলোড</a>
 </div>
 
 <script>
@@ -620,113 +627,6 @@ body{ overflow-x:clip; }
   hamburger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
   nav.addEventListener('click', (e) => { if(e.target.closest('a')) setMenu(false); });
   window.matchMedia('(min-width:901px)').addEventListener('change', (e) => { if(e.matches) setMenu(false); });
-
-  /* ---------- Platform slideshow: dots + arrows + swipe + autoplay ---------- */
-  (function initPlatformSlideshow(){
-    const root = document.querySelector('.platform-slideshow');
-    const track = document.getElementById('psTrack');
-    const dotsWrap = document.getElementById('psDots');
-    const prev = document.getElementById('psPrev');
-    const next = document.getElementById('psNext');
-    if(!root || !track || !dotsWrap || !prev || !next) return;
-
-    const slides = Array.from(track.children);
-    let index = 0;
-    let timer = null;
-    const AUTOPLAY_MS = 2500;   // time each slide stays on screen
-    let inView = false;         // autoplay runs only while the section is on screen
-    let hoverGuard = () => false;   // set below: true while the mouse is inside the slideshow
-
-    slides.forEach((_, i) => {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'ps-dot';
-      dot.setAttribute('role', 'tab');
-      dot.setAttribute('aria-label', (i + 1) + ' নম্বর স্লাইড দেখুন');
-      dot.addEventListener('click', () => { goTo(i); restartAutoplay(); });
-      dotsWrap.appendChild(dot);
-    });
-    const dots = Array.from(dotsWrap.children);
-
-    function render(){
-      track.style.transform = 'translateX(-' + (index * 100) + '%)';
-      dots.forEach((d, i) => d.setAttribute('aria-selected', String(i === index)));
-      slides.forEach((s, i) => s.classList.toggle('is-active', i === index));
-    }
-    function goTo(i){
-      index = (i + slides.length) % slides.length;
-      render();
-    }
-    function stopAutoplay(){
-      if(timer){ clearInterval(timer); timer = null; }
-    }
-    function startAutoplay(){
-      if(reduceMotion || !inView || hoverGuard()) return;
-      stopAutoplay();
-      timer = setInterval(() => goTo(index + 1), AUTOPLAY_MS);
-    }
-    function restartAutoplay(){
-      stopAutoplay();
-      startAutoplay();
-    }
-
-    prev.addEventListener('click', () => { goTo(index - 1); restartAutoplay(); });
-    next.addEventListener('click', () => { goTo(index + 1); restartAutoplay(); });
-
-    track.setAttribute('tabindex', '0');
-    track.addEventListener('keydown', (e) => {
-      if(e.key === 'ArrowRight'){ goTo(index + 1); restartAutoplay(); }
-      if(e.key === 'ArrowLeft'){ goTo(index - 1); restartAutoplay(); }
-    });
-
-    let touchStartX = null;
-    track.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; stopAutoplay(); }, {passive:true});
-    track.addEventListener('touchend', (e) => {
-      if(touchStartX === null) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      if(Math.abs(dx) > 40) goTo(index + (dx < 0 ? 1 : -1));
-      touchStartX = null;
-      startAutoplay();
-    }, {passive:true});
-
-    // Pause while the mouse is anywhere inside the slideshow rectangle; resume when it leaves.
-    function getRect(){ return root.getBoundingClientRect(); }
-    function onHover(v){ if(v) stopAutoplay(); else startAutoplay(); }
-    // Pointer guard: true while a real mouse pointer is inside the slides' rectangle.
-    hoverGuard = (function(){
-      let px = -1, py = -1, inside = false;
-      function check(){
-        const r = getRect();
-        const now = !!r && px >= r.left && px <= r.right && py >= r.top && py <= r.bottom;
-        if(now !== inside){ inside = now; onHover(inside); }
-      }
-      document.addEventListener('pointermove', (e) => { if(e.pointerType !== 'mouse') return; px = e.clientX; py = e.clientY; check(); }, {passive:true});
-      document.documentElement.addEventListener('mouseleave', () => { px = py = -1; check(); });
-      window.addEventListener('blur', () => { px = py = -1; check(); });
-      window.addEventListener('scroll', check, {passive:true});
-      return () => inside;
-    })();
-    root.addEventListener('focusin', stopAutoplay);
-    root.addEventListener('focusout', startAutoplay);
-    document.addEventListener('visibilitychange', () => {
-      if(document.hidden) stopAutoplay(); else startAutoplay();
-    });
-
-    render();
-
-    /* Start the slideshow only when the section scrolls into view; pause when it leaves */
-    if('IntersectionObserver' in window){
-      new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          inView = entry.isIntersecting;
-          if(inView) startAutoplay(); else stopAutoplay();
-        });
-      }, { threshold: 0.4 }).observe(root);
-    } else {
-      inView = true;
-      startAutoplay();
-    }
-  })();
 
   /* ---------- Reviews: arrows + progress bar ---------- */
   const track = document.getElementById('reviewsTrack');
@@ -780,6 +680,15 @@ body{ overflow-x:clip; }
 
 <!-- Custom cursor -->
 
+<script>
+  /* Placeholder frames: once the real image has loaded, hide the watermark and label behind it */
+  (function(){
+    document.querySelectorAll('.img-frame img').forEach(function(img){
+      function done(){ if(img.naturalWidth > 0) img.closest('.img-frame').classList.add('has-img'); }
+      if(img.complete) done(); else img.addEventListener('load', done);
+    });
+  })();
+</script>
 <script>BRACLayout.popup()</script>
 <script src="shared.js"></script>
 <script src="lang.js"></script>

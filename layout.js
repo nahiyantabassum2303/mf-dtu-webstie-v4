@@ -113,7 +113,6 @@
 
     <nav class="primary" aria-label="মূল মেনু">
       <a href="service.html">সার্ভিস</a>
-      <a href="about.html">পরিচিতি</a>
 
       <div class="products" data-dropdown>
         <button type="button" aria-expanded="false" aria-controls="menuDigital">
@@ -121,15 +120,15 @@
           <svg class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="mega" id="menuDigital">
-          <p class="mega-title">অ্যাপ ও প্ল্যাটফর্ম</p>
-          <a class="prod-link" href="ekota.html">
-            <span class="prod-icon"><svg width="18" height="18" aria-hidden="true"><use href="#phoneIcon"/></svg></span>
-            <span class="prod-copy"><span class="name">Ekota</span><span class="desc">রেফারার হয়ে লিড সুপারিশ করুন, কমিশন আয় করুন</span></span>
+          <p class="mega-title">ডিজিটাল অ্যাপ সমূহ</p>
+          <a class="prod-link" href="agami.html">
+            <span class="prod-icon has-logo"><img src="assets/agami-logo.png" alt="" width="40" height="40" onerror="this.remove()"><svg width="18" height="18" aria-hidden="true"><use href="#phoneIcon"/></svg></span>
+            <span class="prod-copy"><span class="name">Agami</span><span class="desc">হিসাব, ঋণ ও সঞ্চয় একনজরে</span></span>
             <span class="prod-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
-          <a class="prod-link" href="agami.html">
-            <span class="prod-icon"><svg width="18" height="18" aria-hidden="true"><use href="#phoneIcon"/></svg></span>
-            <span class="prod-copy"><span class="name">Agami</span><span class="desc">হিসাব, ঋণ ও সঞ্চয় একনজরে</span></span>
+          <a class="prod-link" href="ekota.html">
+            <span class="prod-icon has-logo"><img src="assets/ekota-logo.png" alt="" width="40" height="40" onerror="this.remove()"><svg width="18" height="18" aria-hidden="true"><use href="#phoneIcon"/></svg></span>
+            <span class="prod-copy"><span class="name">Ekota</span><span class="desc">রেফারার হয়ে লিড সুপারিশ করুন, কমিশন আয় করুন</span></span>
             <span class="prod-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
         </div>
@@ -173,8 +172,8 @@
       <nav class="footer-col" aria-label="প্ল্যাটফর্ম লিংক">
         <h4>প্ল্যাটফর্ম</h4>
         <ul>
-          <li><a href="ekota.html">একতা অ্যাপ</a></li>
           <li><a href="agami.html">আগামী অ্যাপ</a></li>
+          <li><a href="ekota.html">একতা অ্যাপ</a></li>
           <li><a href="https://explore.brac.net/program/branch-locations/" target="_blank" rel="noopener">শাখা অবস্থান</a></li>
         </ul>
       </nav>
@@ -183,7 +182,6 @@
       <nav class="footer-col" aria-label="প্রতিষ্ঠান লিংক">
         <h4>প্রতিষ্ঠান</h4>
         <ul>
-          <li><a href="about.html">পরিচিতি</a></li>
           <li><a href="service.html">সার্ভিস</a></li>
           <li><a href="#">ক্যারিয়ার</a></li>
           <li><a href="{{MEDIA}}">মিডিয়া</a></li>
@@ -229,7 +227,7 @@
 </div>`;
 
   // pages whose own link in the header is marked aria-current="page"
-  var CURRENT = { about:'about.html', service:'service.html' };
+  var CURRENT = { service:'service.html' };
 
   window.BRACLayout = {
     sprite: function(){ document.write(SPRITE); },
