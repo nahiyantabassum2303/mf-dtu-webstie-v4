@@ -247,13 +247,62 @@ body.qs-open{overflow:hidden;}
 .cta-card{display:grid; grid-template-columns:1.2fr .8fr; gap:32px; align-items:center; background:linear-gradient(160deg,#D6047F,#A80062); color:#fff; border-radius:var(--r-md); padding:clamp(28px, 5vw, 56px); overflow:hidden; box-shadow:var(--shadow-2);}
 .cta-card h2{font-size:var(--fs-xl); margin-bottom:12px;}
 .cta-card p{font-size:var(--fs-md); margin-bottom:24px; max-width:40ch;}
+.login-dd{scroll-margin-top:120px; margin-top:24px; max-width:560px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.32); border-radius:var(--r-md); overflow:hidden;}
+.login-dd summary{list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:var(--tap); padding:12px 18px; font-weight:700; font-size:var(--fs-md);}
+.login-dd summary::-webkit-details-marker{display:none;}
+.login-dd summary:focus-visible{outline:2px solid #fff; outline-offset:-4px;}
+.login-dd summary small{display:block; font-weight:400; font-size:var(--fs-sm); opacity:.88;}
+.login-dd .chev{flex:0 0 auto; transition:transform .25s ease;}
+.login-dd[open] .chev{transform:rotate(180deg);}
+.login-body{padding:2px 18px 18px;}
+.login-steps{list-style:none; margin:0; padding:0; display:grid; gap:14px;}
+.login-steps li{display:flex; gap:14px; align-items:flex-start;}
+.ls-num{flex:0 0 auto; width:32px; height:32px; border-radius:var(--pill); background:#fff; color:var(--pink-700); font-weight:700; display:grid; place-items:center;}
+.login-steps h3{font-size:1rem; margin:0 0 2px;}
+.cta-card .login-dd p{margin:0; max-width:none; font-size:var(--fs-sm); line-height:1.6;}
+@keyframes lsIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+@keyframes lsPop{0%{transform:scale(.6);} 70%{transform:scale(1.1);} 100%{transform:scale(1);}}
+.login-dd[open] .login-steps li{animation:lsIn .45s cubic-bezier(.2,.8,.2,1) both;}
+.login-dd[open] .login-steps li:nth-child(2){animation-delay:.09s;}
+.login-dd[open] .login-steps li:nth-child(3){animation-delay:.18s;}
+.login-dd[open] .login-steps li:nth-child(4){animation-delay:.27s;}
+.login-dd[open] .ls-num{animation:lsPop .5s cubic-bezier(.2,1.2,.4,1) both;}
+.login-dd[open] .login-steps li:nth-child(2) .ls-num{animation-delay:.09s;}
+.login-dd[open] .login-steps li:nth-child(3) .ls-num{animation-delay:.18s;}
+.login-dd[open] .login-steps li:nth-child(4) .ls-num{animation-delay:.27s;}
+.login-body{position:relative;}
+.login-steps{position:relative; z-index:1;}
+.login-stitch{position:absolute; left:18px; z-index:0; pointer-events:none; overflow:visible;}
+.login-stitch .ls-line{fill:none; stroke:#fff; stroke-opacity:.85; stroke-width:2; stroke-linecap:round; stroke-dasharray:9 6 2 6;}
+.login-stitch .ls-mask{fill:none; stroke:#fff; stroke-width:8; stroke-dasharray:1; stroke-dashoffset:1; animation:lsDraw 1.1s .15s cubic-bezier(.45,.05,.3,1) forwards;}
+@keyframes lsDraw{to{stroke-dashoffset:0;}}
+@keyframes lsRing{0%{box-shadow:0 0 0 0 rgba(255,255,255,.65);} 100%{box-shadow:0 0 0 14px rgba(255,255,255,0);}}
+.ls-num{position:relative;}
+.login-dd[open] .ls-num{animation:lsPop .5s cubic-bezier(.2,1.2,.4,1) both, lsRing .9s ease-out both;}
+.login-dd[open] .login-steps li:nth-child(1) .ls-num{animation-delay:0s, .3s;}
+.login-dd[open] .login-steps li:nth-child(2) .ls-num{animation-delay:.09s, .55s;}
+.login-dd[open] .login-steps li:nth-child(3) .ls-num{animation-delay:.18s, .8s;}
+.login-dd[open] .login-steps li:nth-child(4) .ls-num{animation-delay:.27s, 1.05s;}
+@media (prefers-reduced-motion:reduce){ .login-stitch .ls-mask{animation:none; stroke-dashoffset:0;} .login-dd[open] .ls-num{animation:none;} }
+@media (prefers-reduced-motion:reduce){ .login-dd[open] .login-steps li, .login-dd[open] .ls-num{animation:none;} }
+.faq-dd{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden;}
+.faq-dd > summary{list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:var(--tap); padding:16px 24px;}
+.faq-dd > summary::-webkit-details-marker{display:none;}
+.faq-dd > summary:focus-visible{outline:2px solid var(--pink-600); outline-offset:-4px;}
+.faq-dd > summary h2{margin:0; font-size:var(--fs-lg);}
+.faq-dd > summary{position:relative; justify-content:center; text-align:center; padding-inline:56px;}
+.faq-dd > summary .chev{position:absolute; right:24px; top:50%; margin-top:-8px;}
+.faq-dd .chev{flex:0 0 auto; color:var(--pink-700); transition:transform .25s ease;}
+.faq-dd[open] .chev{transform:rotate(180deg);}
+.faq-dd-body{padding:0 24px 24px;}
 .store-badges{display:flex; gap:12px; flex-wrap:wrap;}
 .store-badge{display:flex; align-items:center; gap:10px; min-height:var(--tap); background:#000; border:1px solid rgba(255,255,255,.4); border-radius:var(--r-sm); padding:6px 16px 6px 12px; color:#fff;}
 .store-badge svg{width:22px; height:22px; flex:0 0 auto;}
 .store-text{display:flex; flex-direction:column; line-height:1.2;}
 .store-text small{font-size:.75rem; font-weight:400;}
 .store-text strong{font-size:var(--fs-base); font-weight:600;}
-.cta-media{aspect-ratio:4/5; border-radius:var(--r-md); max-width:340px; margin-inline:auto; width:100%;}
+.cta-copy{align-self:start; margin-top:var(--cta-offset,0px);}
+.cta-media{align-self:start; aspect-ratio:4/5; border-radius:var(--r-md); max-width:340px; margin-inline:auto; width:100%;}
 @media (max-width:1000px){
     .who-grid{grid-template-columns:repeat(3, 1fr);}
     .steps{grid-template-columns:repeat(2, 1fr);}
@@ -413,8 +462,8 @@ body{ overflow-x:clip; }
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <span class="ekota-eyebrow">আগামী অ্যাপ</span>
-        <h1>ঋণ, সঞ্চয়, বিশেষ সঞ্চয় ও বিমার সকল তথ্য এখন আগামী অ্যাপে!</h1>
-        <p class="lead">ব্র্যাক মাইক্রোফাইন্যান্সের সকল সদস্য এখন আগামী অ্যাপের মাধ্যমে তাঁদের ঋণ, সঞ্চয়, বিশেষ সঞ্চয় ও বিমা সংক্রান্ত সকল তথ্য সহজেই দেখতে পারবেন।</p>
+        <h1>আগামী - ভবিষ্যতের পথে, ব্র্যাকের সাথে</h1>
+        <p class="lead">ব্র্যাক মাইক্রোফাইন্যান্সের সকল সদস্য আগামী অ্যাপের মাধ্যমে ঋণ, সঞ্চয় ও বিমা আবেদন করতে পারেন এবং এ সংক্রান্ত সকল তথ্য সহজেই দেখতে পারেন।</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#download">আগামী অ্যাপ ডাউনলোড</a>
           <a class="link-more" href="#how-to-login">কীভাবে লগইন করবেন <svg width="16" height="16" aria-hidden="true"><use href="#arrowRight"/></svg></a>
@@ -424,75 +473,19 @@ body{ overflow-x:clip; }
     </div>
   </section>
 
-  <!-- About -->
-  <section class="section wrap" id="about" aria-labelledby="aboutTitle">
-    <div class="split">
-      <div class="split-copy">
-        <span class="ekota-eyebrow">ব্র্যাক মাইক্রোফাইন্যান্স সদস্যদের জন্য</span>
-        <h2 id="aboutTitle">আগামী কী?</h2>
-        <p class="lead-p">ব্র্যাক মাইক্রোফাইন্যান্সের সদস্যদের জন্য তৈরি একটি সহজ ও সুবিধাজনক ফাইন্যান্সিয়াল অ্যাপ ‘আগামী’।</p>
-        <ul class="check-list">
-          <li><span class="ci"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><span>চলতি ঋণের স্থিতি, কিস্তির তথ্য এবং পরিশোধের বিবরণ দেখুন।</span></li><li><span class="ci"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><span>সঞ্চয়, বিশেষ সঞ্চয় ও বিমা সংক্রান্ত তথ্য সহজেই জানুন।</span></li><li><span class="ci"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><span>ব্র্যাক মাইক্রোফাইন্যান্সের বিভিন্ন ঋণ, সঞ্চয় ও বিমা পণ্যের বিবরণ এবং যোগ্যতার শর্ত সম্পর্কে বিস্তারিত জানুন।</span></li>
-        </ul>
-        <p class="def-box"><strong>কারা ব্যবহার করতে পারবেন?</strong> ব্র্যাক মাইক্রোফাইন্যান্সে নিবন্ধিত সকল সদস্য আগামী অ্যাপ ব্যবহার করতে পারবেন। ব্র্যাকে নিবন্ধিত মোবাইল নম্বর ও জন্মসাল ব্যবহার করে সহজেই লগইন করা যাবে।</p>
-      </div>
-      <div class="split-media img-frame"><img src="assets/agami-about.jpg" alt="ব্র্যাকের সেবা নিচ্ছেন একজন গ্রাহক" width="800" height="600" loading="lazy" onerror="this.style.opacity=0"><svg class="ph-watermark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><use href="#imgIcon"/></svg><span class="ph-label">assets/agami-about.jpg</span></div>
-    </div>
-  </section>
-
-  <!-- Agami services: click one to open its popup card -->
-  <section class="section band" id="services" aria-labelledby="svcTitle">
-    <div class="wrap">
-    <div class="section-head center">
-      <h2 id="svcTitle">আগামী দিয়ে কী কী করবেন</h2>
-      <p>যেকোনো সার্ভিসে ক্লিক করে সংক্ষেপে জেনে নিন</p>
-    </div>
-    <div class="qs-section-grid">
-      <div class="qs-panel-grid" data-plat="আগামী অ্যাপ" role="group" aria-label="আগামী অ্যাপের সার্ভিস">
-        <button type="button" class="qs-item" data-qs="a-loan"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconWallet"/></svg></span><span class="label">ঋণের তথ্য</span></button>
-        <button type="button" class="qs-item" data-qs="a-save"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#qsSaving"/></svg></span><span class="label">সঞ্চয় ও বিশেষ সঞ্চয়</span></button>
-        <button type="button" class="qs-item" data-qs="a-ins"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconShield"/></svg></span><span class="label">বিমা</span></button>
-        <button type="button" class="qs-item" data-qs="a-pay"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconClock"/></svg></span><span class="label">পেমেন্ট ইতিহাস</span></button>
-        <button type="button" class="qs-item" data-qs="a-calc"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconCalc"/></svg></span><span class="label">ক্যালকুলেটর</span></button>
-        <button type="button" class="qs-item" data-qs="a-apply"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#qsRefer"/></svg></span><span class="label">ঋণের আবেদন</span></button>
-        <button type="button" class="qs-item" data-qs="a-notif"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconBell"/></svg></span><span class="label">নোটিফিকেশন</span></button>
-        <button type="button" class="qs-item" data-qs="a-contact"><span class="qs-circle"><svg width="26" height="26" aria-hidden="true"><use href="#iconMapPin"/></svg></span><span class="label">যোগাযোগ ও শাখা</span></button>
-      </div>
-    </div>
-    </div>
-  </section>
-
   <!-- Login -->
-  <section class="section wrap" id="how-to-login" aria-labelledby="loginTitle">
-    <div class="section-head center">
-      <h2 id="loginTitle">কীভাবে লগইন করবেন</h2>
-      <p>চার ধাপে শুরু করুন</p>
-    </div>
-    <div class="steps steps-4">
-      <article class="step"><span class="step-num">১</span><span class="step-icon"><svg aria-hidden="true"><use href="#phoneIcon"/></svg></span><h3>অ্যাপ ডাউনলোড</h3><p>প্লে স্টোর বা অ্যাপ স্টোর থেকে Brac Agami ডাউনলোড করুন। প্রথমবার খুললেই কী কী পাবেন ও কীভাবে লগইন করবেন  -  সব স্ক্রিনে দেখানো আছে (ডানে সোয়াইপ করুন)।</p></article><article class="step"><span class="step-num">২</span><span class="step-icon"><svg aria-hidden="true"><use href="#iconSms"/></svg></span><h3>মোবাইল নম্বর ও জন্মসাল</h3><p>ব্র্যাকে নিবন্ধিত মোবাইল নম্বর ও জন্মসাল দিয়ে “ওটিপি প্রাপ্তি” বাটনে ট্যাপ করুন। সহায়তা লাগলে “সাহায্য কেন্দ্র”-এ ট্যাপ করুন।</p></article><article class="step"><span class="step-num">৩</span><span class="step-icon"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><h3>ওটিপি যাচাই</h3><p>পাঠানো ওটিপি লিখে “যাচাই করুন এবং লগইন করুন” চাপুন। ওটিপি দেওয়ার জন্য ৫ মিনিট সময় পাবেন।</p></article><article class="step"><span class="step-num">৪</span><span class="step-icon"><svg aria-hidden="true"><use href="#iconLock"/></svg></span><h3>পিন বা ফিঙ্গারপ্রিন্ট</h3><p>বায়োমেট্রিক স্ক্যান করুন অথবা “লোকাল পিন তৈরি করুন”। পিন অবশ্যই ৪ সংখ্যার হতে হবে।</p></article>
-    </div>
-    <div class="callout">
-      <svg aria-hidden="true"><use href="#iconInfo"/></svg>
-      <p><strong>ওটিপি না এলে:</strong> ৫ মিনিট পর আবার ওটিপির জন্য আবেদন করতে পারবেন  -  এভাবে পর পর ৩ বার। ৩ বার ব্যর্থ হলে ২০ মিনিট অপেক্ষা করে আবার চেষ্টা করুন।</p>
-    </div>
-    <div class="callout">
-      <svg aria-hidden="true"><use href="#iconInfo"/></svg>
-      <p><strong>মনে রাখুন:</strong> প্রথমবারের পর শুধু পিন (বা ফিঙ্গারপ্রিন্ট) দিয়েই লগইন করা যায়। টানা ৩০ দিন অ্যাপ ব্যবহার না করলে নিরাপত্তার জন্য স্বয়ংক্রিয়ভাবে লগআউট হয়ে যায়, তাই মাসে অন্তত ৩–৪ বার লগইন করুন।</p>
-    </div>
-  </section>
-
+  
   <!-- App tour -->
   <section class="section band" id="app-tour" aria-labelledby="tourTitle">
     <div class="wrap">
       <div class="section-head center">
         <h2 id="tourTitle">অ্যাপের ভেতরে যা যা পাবেন</h2>
-        <p>হোম থেকে প্রোফাইল  -  প্রতিটি স্ক্রিন এক নজরে</p>
       </div>
       <div class="tabs" role="tablist" aria-label="অ্যাপের ফিচার">
         <button class="tab" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" tabindex="0" type="button">হোম</button>
 <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1" type="button">ঋণ</button>
 <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" type="button">সঞ্চয়</button>
-<button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" type="button">বিশেষ সঞ্চয় ও বিমা</button>
+<button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" type="button">বিমা</button>
 <button class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" type="button">প্রোডাক্টস</button>
 <button class="tab" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1" type="button">ক্যালকুলেটর</button>
 <button class="tab" role="tab" id="tab-6" aria-controls="panel-6" aria-selected="false" tabindex="-1" type="button">নোটিফিকেশন</button>
@@ -501,7 +494,7 @@ body{ overflow-x:clip; }
       </div>
       <div class="tab-panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
 <div class="phone img-frame"><img src="assets/agami-app-home.jpg" alt="আগামী অ্যাপের হোম পেজ" width="540" height="1080" loading="lazy" onerror="this.style.opacity=0"><svg class="ph-watermark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><use href="#imgIcon"/></svg><span class="ph-label">assets/agami-app-home.jpg</span></div>
-<div class="panel-copy"><h3>সব তথ্য এক নজরে</h3><p>লগইন সফল হলে আগামী হোম পেজে চলতি ঋণ, সঞ্চয়, বিশেষ সঞ্চয় ও বিমার তথ্য পাবেন।</p><ul class="check-list"><li><span class="ci"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><span>উপরের কার্ডে সব লোন ও সেভিংসের মোট পরিশোধের পরিমাণ</span></li><li><span class="ci"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><span>ঋণ, সঞ্চয়, বিশেষ সঞ্চয় ও বিমা  -  ট্যাব বদলে প্রতিটির কার্ড দেখুন</span></li><li><span class="ci"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><span>“ব্যবহারযোগ্য প্রোডাক্টস”-এ ব্র্যাকের অন্যান্য ঋণ, সঞ্চয় ও ইনস্যুরেন্স পণ্যের তথ্য</span></li><li><span class="ci"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><span>উপরে ভাষা পরিবর্তনের বাটন ও নোটিফিকেশন আইকন</span></li></ul><div class="chip-row"><span class="chip">ঋণ</span><span class="chip">সঞ্চয়</span><span class="chip">বিশেষ সঞ্চয়</span><span class="chip">বিমা</span></div></div>
+<div class="panel-copy"><h3>সব তথ্য এক নজরে</h3><p>লগইন সফল হলে আগামী হোম পেজে চলতি ঋণ, সঞ্চয় ও বিমার তথ্য পাবেন।</p><ul class="check-list"><li><span class="ci"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><span>উপরের কার্ডে সব লোন ও সেভিংসের মোট পরিশোধের পরিমাণ</span></li><li><span class="ci"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><span>ঋণ, সঞ্চয় ও বিমা - ট্যাবে ক্লিক করে প্রতিটির কার্ড দেখুন</span></li><li><span class="ci"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><span>“প্রোডাক্টস”-এ ব্র্যাকের অন্যান্য ঋণ, সঞ্চয় ও ইনস্যুরেন্স পণ্যের তথ্য</span></li><li><span class="ci"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><span>উপরে ভাষা পরিবর্তনের বাটন ও নোটিফিকেশন আইকন</span></li></ul><div class="chip-row"><span class="chip">ঋণ</span><span class="chip">সঞ্চয়</span><span class="chip">বিমা</span></div></div>
 </div>
 <div class="tab-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden>
 <div class="phone img-frame"><img src="assets/agami-app-loan.jpg" alt="আগামী অ্যাপে ঋণের তথ্য" width="540" height="1080" loading="lazy" onerror="this.style.opacity=0"><svg class="ph-watermark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><use href="#imgIcon"/></svg><span class="ph-label">assets/agami-app-loan.jpg</span></div>
@@ -512,12 +505,12 @@ body{ overflow-x:clip; }
 <div class="panel-copy"><h3>সঞ্চয়ের হিসাব</h3><p>“সঞ্চয়” অপশনে ট্যাপ করলে সাধারণ সঞ্চয়ের তথ্য একটি কার্ডে দেখা যায়।</p><ul class="check-list"><li><span class="ci"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><span>কার্ডে ট্যাপ করে সঞ্চয়ের বিস্তারিত তথ্য দেখুন</span></li><li><span class="ci"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><span>“অর্থ প্রদানের ইতিহাস”-এ বিগত তারিখ অনুযায়ী পেমেন্টের ইতিহাস দেখুন (ক্যাশ/বিকাশ/শিডিউল মিস)</span></li></ul></div>
 </div>
 <div class="tab-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
-<div class="phone img-frame"><img src="assets/agami-app-special.jpg" alt="আগামী অ্যাপে বিশেষ সঞ্চয় ও বিমার তথ্য" width="540" height="1080" loading="lazy" onerror="this.style.opacity=0"><svg class="ph-watermark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><use href="#imgIcon"/></svg><span class="ph-label">assets/agami-app-special.jpg</span></div>
-<div class="panel-copy"><h3>বিশেষ সঞ্চয় ও বিমা</h3><p>হোমের “বিশেষ সঞ্চয়” ও “বিমা” ট্যাবে এ দুটির তথ্য আলাদা কার্ডে দেখা যায়।</p><ul class="check-list"><li><span class="ci"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><span>বিশেষ সঞ্চয়ের কার্ডে ট্যাপ করে বিস্তারিত ও বিগত সকল মাসের পেমেন্ট ইতিহাস দেখুন</span></li><li><span class="ci"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><span>বিমা কার্ডে প্রিমিয়াম দেওয়া হয়েছে কি না, বিমার ধরণ ও পলিসি শেষের তারিখ জানুন</span></li><li><span class="ci"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><span>ব্র্যাক বর্তমানে ঋণ নিরাপত্তা বিমা অফার করছে</span></li></ul></div>
+<div class="phone img-frame"><img src="assets/agami-app-special.jpg" alt="আগামী অ্যাপে বিমার তথ্য" width="540" height="1080" loading="lazy" onerror="this.style.opacity=0"><svg class="ph-watermark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><use href="#imgIcon"/></svg><span class="ph-label">assets/agami-app-special.jpg</span></div>
+<div class="panel-copy"><h3>বিমা</h3><p>হোমের “বিমা” ট্যাবে বিমার তথ্য আলাদা কার্ডে দেখা যায়।</p><ul class="check-list"><li><span class="ci"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><span>বিমা কার্ডে প্রিমিয়াম দেওয়া হয়েছে কি না, বিমার ধরণ ও পলিসি শেষের তারিখ জানুন</span></li></ul></div>
 </div>
 <div class="tab-panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
 <div class="phone img-frame"><img src="assets/agami-app-products.jpg" alt="আগামী অ্যাপের প্রোডাক্টস পেজ" width="540" height="1080" loading="lazy" onerror="this.style.opacity=0"><svg class="ph-watermark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><use href="#imgIcon"/></svg><span class="ph-label">assets/agami-app-products.jpg</span></div>
-<div class="panel-copy"><h3>নতুন সেবা জানুন ও আবেদন করুন</h3><p>নিচের “প্রোডাক্টস” মেনুতে ব্র্যাক মাইক্রোফাইন্যান্সের সকল ঋণ, বিশেষ সঞ্চয় ও বিমার তথ্য পাবেন।</p><ul class="check-list"><li><span class="ci"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><span>যেকোনো প্রোডাক্টের কার্ডে ট্যাপ করে বর্ণনা ও বিস্তারিত তথ্য দেখুন</span></li><li><span class="ci"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><span>আগ্রহী হলে “লোন আবেদনের জন্য অনুরোধ করুন” চেপে আবেদনের প্রক্রিয়া শুরু করুন</span></li></ul><div class="chip-row"><span class="chip">ঋণ</span><span class="chip">বিশেষ সঞ্চয়</span><span class="chip">বিমা</span></div></div>
+<div class="panel-copy"><h3>নতুন সেবা জানুন ও আবেদন করুন</h3><p>“প্রোডাক্টস” মেনুতে ব্র্যাক মাইক্রোফাইন্যান্সের সকল সেবার তথ্য পাবেন।</p><ul class="check-list"><li><span class="ci"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><span>যেকোনো প্রোডাক্টের কার্ডে ট্যাপ করে বর্ণনা ও বিস্তারিত তথ্য দেখুন</span></li><li><span class="ci"><svg aria-hidden="true"><use href="#iconCheck"/></svg></span><span>আগ্রহী হলে “আবেদনের জন্য অনুরোধ করুন” চেপে আবেদনের প্রক্রিয়া শুরু করুন</span></li></ul><div class="chip-row"><span class="chip">ঋণ</span><span class="chip">বিমা</span></div></div>
 </div>
 <div class="tab-panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden>
 <div class="phone img-frame"><img src="assets/agami-app-calculator.jpg" alt="আগামী অ্যাপের ক্যালকুলেটর" width="540" height="1080" loading="lazy" onerror="this.style.opacity=0"><svg class="ph-watermark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><use href="#imgIcon"/></svg><span class="ph-label">assets/agami-app-calculator.jpg</span></div>
@@ -535,11 +528,31 @@ body{ overflow-x:clip; }
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="section wrap" id="faq" aria-labelledby="faqTitle">
-    <div class="section-head center">
-      <h2 id="faqTitle">সচরাচর জিজ্ঞাসা</h2>
+  <!-- Download -->
+  <section class="section wrap" id="download" style="padding-top:0;" aria-labelledby="dlTitle">
+    <div class="cta-card">
+      <div class="cta-copy">
+        <h2 id="dlTitle">আজই ডাউনলোড করুন আগামী</h2>
+        <p>গুগল প্লে স্টোর বা অ্যাপ স্টোর থেকে “Brac Agami” ডাউনলোড করে নিজের ঋণ ও সঞ্চয়ের হিসাব এক জায়গায় দেখুন।</p>
+        <!-- TODO: replace # with the real Google Play / App Store links -->
+        <div class="store-badges">
+          <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.bracits.progoti&amp;hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 3l14 9-14 9V3Z" fill="#00D2FF"/><path d="M4 3l10.5 9L4 21V3Z" fill="#00F076"/><path d="M14.5 12 4 3l14 4.5-3.5 4.5Z" fill="#FFDD55"/><path d="M14.5 12 4 21l14-4.5-3.5-4.5Z" fill="#FF3D57"/></svg><span class="store-text"><small>GET IT ON</small><strong>Google Play</strong></span></a>
+          <a class="store-badge" href="https://apps.apple.com/us/app/brac-agami/id6446484925" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16.7 12.2c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.9-.8-1.5 0-2.9.9-3.6 2.2-1.6 2.7-.4 6.8 1.1 9 .7 1.1 1.6 2.3 2.8 2.3 1.1 0 1.5-.7 2.9-.7s1.7.7 2.9.7 2-1.1 2.7-2.2c.9-1.2 1.2-2.4 1.2-2.5-.1 0-2.5-.9-2.5-3.7Z" fill="#fff"/><path d="M14.4 5.6c.6-.7 1-1.7.9-2.6-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.5 1 .1 1.9-.5 2.5-1.2Z" fill="#fff"/></svg><span class="store-text"><small>Download on the</small><strong>App Store</strong></span></a>
+        </div>
+        <details class="login-dd" id="how-to-login">
+          <summary><span>কীভাবে লগইন করবেন<small>চার ধাপে শুরু করুন</small></span><svg class="chev" width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="login-body"><ol class="login-steps"><li><span class="ls-num">১</span><div><h3>অ্যাপ ডাউনলোড</h3><p>প্লে স্টোর বা অ্যাপ স্টোর থেকে Brac Agami ডাউনলোড করুন। প্রথমবার খুললেই কী কী পাবেন ও কীভাবে লগইন করবেন - সব স্ক্রিনে দেখানো আছে (ডানে সোয়াইপ করুন)।</p></div></li><li><span class="ls-num">২</span><div><h3>মোবাইল নম্বর ও জন্মসাল</h3><p>ব্র্যাকে নিবন্ধিত মোবাইল নম্বর ও জন্মসাল দিয়ে “ওটিপি প্রাপ্তি” বাটনে ট্যাপ করুন। সহায়তা লাগলে “সাহায্য কেন্দ্র”-এ ট্যাপ করুন।</p></div></li><li><span class="ls-num">৩</span><div><h3>ওটিপি যাচাই</h3><p>পাঠানো ওটিপি লিখে “যাচাই করুন এবং লগইন করুন” চাপুন। ওটিপি দেওয়ার জন্য ৫ মিনিট সময় পাবেন।</p></div></li><li><span class="ls-num">৪</span><div><h3>পিন বা ফিঙ্গারপ্রিন্ট</h3><p>বায়োমেট্রিক স্ক্যান করুন অথবা “লোকাল পিন তৈরি করুন”। পিন অবশ্যই ৪ সংখ্যার হতে হবে।</p></div></li></ol></div>
+        </details>
+      </div>
+      <div class="cta-media img-frame"><img src="assets/agami-download.jpg" alt="আগামী অ্যাপ ব্যবহার করছেন একজন গ্রাহক" width="680" height="850" loading="lazy" onerror="this.style.opacity=0"><svg class="ph-watermark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><use href="#imgIcon"/></svg><span class="ph-label">assets/agami-download.jpg</span></div>
     </div>
+  </section>
+
+  <!-- FAQ (dropdown, sits under the download card) -->
+  <section class="section wrap" id="faq" style="padding-top:0;" aria-labelledby="faqTitle">
+    <details class="faq-dd" id="faq-dd">
+      <summary><h2 id="faqTitle">সচরাচর জিজ্ঞাসা</h2><svg class="chev" width="16" height="16" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="faq-dd-body">
     <div class="faq">
 <details><summary>আমি প্রথমবার আগামী অ্যাপে কীভাবে নিবন্ধন করব?</summary><p>আগামী অ্যাপ খুলে ‘নিবন্ধন করুন’ বাটনে চাপ দিন। ব্র্যাকের সদস্য হিসেবে নিবন্ধনের সময় আপনার দেয়া মোবাইল নম্বর ও ৪ সংখ্যার জন্মসাল লিখুন। এরপর মোবাইলে এসএমএসের মাধ্যমে আসা ওটিপি দিয়ে যাচাই করুন। নিজের পছন্দের ৫ সংখ্যার একটি গোপন পিন তৈরি করুন এবং একই পিন আবার লিখে নিশ্চিত করুন। এরপর সহজেই আগামী অ্যাপে লগইন করে আপনি অ্যাপ ব্যবহার করতে পারবেন।</p></details>
 <details><summary>নিবন্ধনের সময় বলছে একাধিক সদস্য পাওয়া গেছে। এখন কী করব?</summary><p>নিরাপত্তার কারণে একটি মোবাইল নম্বর দিয়ে শুধু একজন সদস্য আগামী অ্যাপে নিবন্ধন করতে পারবেন। এমন বার্তা এলে আপনার দায়িত্বপ্রাপ্ত সিও/সিডিও-কে জানান। প্রয়োজনীয় যাচাই ও অনুমোদনের পর ব্র্যাক অফিসে আপনার সঠিক মোবাইল নম্বর হালনাগাদ করা হলে আপনি আগামী অ্যাপে নিবন্ধন ও লগইন করতে পারবেন।</p></details>
@@ -556,22 +569,8 @@ body{ overflow-x:clip; }
 
 
     </div>
-  </section>
-
-  <!-- Download -->
-  <section class="section wrap" id="download" style="padding-top:0;" aria-labelledby="dlTitle">
-    <div class="cta-card">
-      <div>
-        <h2 id="dlTitle">আজই ডাউনলোড করুন আগামী</h2>
-        <p>গুগল প্লে স্টোর বা অ্যাপ স্টোর থেকে “Brac Agami” ডাউনলোড করে নিজের ঋণ ও সঞ্চয়ের হিসাব এক জায়গায় দেখুন।</p>
-        <!-- TODO: replace # with the real Google Play / App Store links -->
-        <div class="store-badges">
-          <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.bracits.progoti&amp;hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 3l14 9-14 9V3Z" fill="#00D2FF"/><path d="M4 3l10.5 9L4 21V3Z" fill="#00F076"/><path d="M14.5 12 4 3l14 4.5-3.5 4.5Z" fill="#FFDD55"/><path d="M14.5 12 4 21l14-4.5-3.5-4.5Z" fill="#FF3D57"/></svg><span class="store-text"><small>GET IT ON</small><strong>Google Play</strong></span></a>
-          <a class="store-badge" href="https://apps.apple.com/us/app/brac-agami/id6446484925" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16.7 12.2c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.9-.8-1.5 0-2.9.9-3.6 2.2-1.6 2.7-.4 6.8 1.1 9 .7 1.1 1.6 2.3 2.8 2.3 1.1 0 1.5-.7 2.9-.7s1.7.7 2.9.7 2-1.1 2.7-2.2c.9-1.2 1.2-2.4 1.2-2.5-.1 0-2.5-.9-2.5-3.7Z" fill="#fff"/><path d="M14.4 5.6c.6-.7 1-1.7.9-2.6-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.5 1 .1 1.9-.5 2.5-1.2Z" fill="#fff"/></svg><span class="store-text"><small>Download on the</small><strong>App Store</strong></span></a>
-        </div>
       </div>
-      <div class="cta-media img-frame"><img src="assets/agami-download.jpg" alt="আগামী অ্যাপ ব্যবহার করছেন একজন গ্রাহক" width="680" height="850" loading="lazy" onerror="this.style.opacity=0"><svg class="ph-watermark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><use href="#imgIcon"/></svg><span class="ph-label">assets/agami-download.jpg</span></div>
-    </div>
+    </details>
   </section>
 
 </main>
@@ -739,85 +738,67 @@ body{ overflow-x:clip; }
     });
   })();
 </script>
-<script>
-/* Agami services: click a service to open its popup card (picture, short info, link to details) */
-(function(){
-  var D = {"a-loan": {"t": "ঋণের তথ্য", "d": "চলতি ঋণের কার্ড, কিস্তি ও বকেয়ার হিসাব হাতের মুঠোয়।", "p": ["একাধিক ঋণে একাধিক কার্ড", "বকেয়া ক্যালকুলেটর", "অর্থ প্রদানের ইতিহাস"], "l": "agami.html?tab=1#app-tour", "c": "#A80062", "b": "#FDEEF6", "g": "iconWallet", "f": ["iconCoins", "iconClock", "iconCalc"], "i": ""}, "a-save": {"t": "সঞ্চয় ও বিশেষ সঞ্চয়", "d": "সাধারণ ও বিশেষ সঞ্চয়ের জমার হিসাব দেখুন।", "p": ["কার্ডে ট্যাপ করে বিস্তারিত", "বিগত মাসের পেমেন্ট ইতিহাস"], "l": "agami.html?tab=2#app-tour", "c": "#0A6F65", "b": "#E4F5F2", "g": "qsSaving", "f": ["iconCoins", "iconCheck", "iconClock"], "i": ""}, "a-ins": {"t": "বিমা", "d": "বিমার ধরণ, প্রিমিয়াম ও পলিসি শেষের তারিখ জেনে নিন।", "p": ["প্রিমিয়াম দেওয়া হয়েছে কি না", "ঋণ নিরাপত্তা বিমা"], "l": "agami.html?tab=3#app-tour", "c": "#2255C4", "b": "#E7EEFD", "g": "iconShield", "f": ["iconCheck", "iconClock", "iconWallet"], "i": ""}, "a-pay": {"t": "পেমেন্ট ইতিহাস", "d": "ক্যাশ, বিকাশ ও শিডিউল মিস, সব লেনদেনের ইতিহাস।", "p": ["ক্যাশ ও বিকাশ", "শিডিউল মিস", "তারিখ অনুযায়ী দেখুন"], "l": "agami.html?tab=1#app-tour", "c": "#8A5200", "b": "#FFF1D6", "g": "iconClock", "f": ["iconCoins", "iconCheck", "iconWallet"], "i": ""}, "a-calc": {"t": "ক্যালকুলেটর", "d": "মাসিক কিস্তি, ডিপিএস ও বকেয়া ঋণের হিসাব নিজেই করুন।", "p": ["ঋণ ও ডিপিএস", "মাসিক মুনাফা সঞ্চয়", "ব্র্যাকের ইন্টারেস্ট রেট অনুযায়ী"], "l": "agami.html?tab=5#app-tour", "c": "#6B2F8F", "b": "#F3EAFA", "g": "iconCalc", "f": ["iconCoins", "iconCheck", "iconWallet"], "i": ""}, "a-apply": {"t": "ঋণের আবেদন", "d": "প্রোডাক্ট দেখে, যোগ্যতা জেনে ঋণের আবেদন শুরু করুন।", "p": ["সব ঋণ, সঞ্চয় ও বিমার তথ্য", "ঋণ ক্যালকুলেটরে কিস্তির হিসাব"], "l": "agami.html?tab=4#app-tour", "c": "#A80062", "b": "#FDEEF6", "g": "qsRefer", "f": ["iconCalc", "iconCheck", "iconCoins"], "i": ""}, "a-notif": {"t": "নোটিফিকেশন", "d": "কিস্তি বা সঞ্চয় জমা হলেই জানিয়ে দেয়।", "p": ["গত ৬ মাসের লেনদেন", "জমার সব নোটিফিকেশন"], "l": "agami.html?tab=6#app-tour", "c": "#2255C4", "b": "#E7EEFD", "g": "iconBell", "f": ["iconCheck", "iconCoins", "iconClock"], "i": ""}, "a-contact": {"t": "যোগাযোগ ও শাখা", "d": "সহায়তার নম্বর ও গুগল ম্যাপে কাছের ব্র্যাক শাখা।", "p": ["সরাসরি ফোন করা যায়", "নিকটবর্তী শাখা গুগল ম্যাপে"], "l": "agami.html?tab=7#app-tour", "c": "#0A6F65", "b": "#E4F5F2", "g": "iconMapPin", "f": ["iconUsers", "iconCheck", "iconBell"], "i": ""}};
-  function art(s){
-      var c = s.c, b = s.b;
-      var fl = s.f.map(function(n, i){
-        var x = [36,200,204][i], y = [46,72,142][i];
-        return '<g class="qs-fl" style="animation-delay:' + (i * .6) + 's"><circle cx="' + x + '" cy="' + y + '" r="17" fill="#fff" stroke="' + c + '" stroke-opacity=".25" stroke-width="2"/><svg x="' + (x - 9) + '" y="' + (y - 9) + '" width="18" height="18" style="color:' + c + '"><use href="#' + n + '"/></svg></g>';
-      }).join('');
-      var star = function(x, y, d){ return '<path class="qs-tw" style="animation-delay:' + d + 's" d="M' + x + ' ' + (y - 7) + 'L' + (x + 2) + ' ' + (y - 2) + 'L' + (x + 7) + ' ' + y + 'L' + (x + 2) + ' ' + (y + 2) + 'L' + x + ' ' + (y + 7) + 'L' + (x - 2) + ' ' + (y + 2) + 'L' + (x - 7) + ' ' + y + 'L' + (x - 2) + ' ' + (y - 2) + 'Z" fill="' + c + '"/>'; };
-      return '<svg viewBox="0 0 240 200" role="img" aria-label="' + s.t + '">'
-        + '<circle class="qs-bl" cx="120" cy="100" r="86" fill="#fff" opacity=".65"/><circle cx="52" cy="168" r="9" fill="' + c + '" opacity=".18"/><circle cx="190" cy="26" r="6" fill="' + c + '" opacity=".25"/>'
-        + '<rect x="84" y="14" width="72" height="162" rx="15" fill="#fff" stroke="' + c + '" stroke-width="3"/><rect x="106" y="20" width="28" height="5" rx="2.5" fill="' + b + '"/>'
-        + '<rect x="91" y="32" width="58" height="26" rx="8" fill="' + b + '"/><circle cx="120" cy="92" r="22" fill="' + c + '"/><svg x="107" y="79" width="26" height="26" style="color:#fff"><use href="#' + s.g + '"/></svg>'
-        + '<rect x="98" y="126" width="44" height="7" rx="3.5" fill="' + b + '"/><rect x="106" y="140" width="28" height="7" rx="3.5" fill="' + b + '"/><rect x="99" y="156" width="42" height="11" rx="5.5" fill="' + c + '" opacity=".85"/>'
-        + fl + star(54, 118, 0) + star(188, 30, .9) + star(176, 172, 1.5) + '</svg>';
-    }
-  var modal = document.createElement('div');
-  modal.className = 'qs-modal';
-  modal.hidden = true;
-  modal.innerHTML = '<div class="qs-card" role="dialog" aria-modal="true" aria-live="polite"><button type="button" class="qs-x" aria-label="বন্ধ করুন"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="qs-inner"></div></div>';
-  document.body.appendChild(modal);
-  var card = modal.firstChild, inner = card.querySelector('.qs-inner'), closeBtn = card.querySelector('.qs-x'), opener = null;
-  function openCard(it){
-    var s = D[it.dataset.qs], plat = it.closest('[data-plat]').dataset.plat;
-    opener = it;
-    card.style.setProperty('--qc', s.c);
-    card.style.setProperty('--qb', s.b);
-    card.setAttribute('aria-label', s.t);
-    inner.innerHTML = '<div class="qs-art">' + (s.i ? '<img src="' + s.i + '" alt="' + s.t + '" loading="lazy">' : art(s)) + '</div>'
-      + '<div class="qs-body"><span class="qs-tag">' + plat + '</span><h3>' + s.t + '</h3><p>' + s.d + '</p>'
-      + '<ul class="qs-pts">' + s.p.map(function(p){ return '<li>' + p + '</li>'; }).join('') + '</ul>'
-      + '<a class="qs-go" href="' + s.l + '">বিস্তারিত দেখুন <svg width="16" height="16" aria-hidden="true"><use href="#arrowRight"/></svg></a></div>';
-    modal.hidden = false;
-    document.body.classList.add('qs-open');
-    card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
-    closeBtn.focus();
-  }
-  function closeCard(focusBack){
-    if(modal.hidden) return;
-    modal.hidden = true;
-    document.body.classList.remove('qs-open');
-    if(focusBack !== false && opener) opener.focus();
-  }
-  /* "বিস্তারিত দেখুন" stays on this page: opens the matching app tab (or section) and scrolls to it */
-  inner.addEventListener('click', function(e){
-    var a = e.target.closest('a.qs-go'); if(!a) return;
-    e.preventDefault();
-    var u = new URL(a.getAttribute('href'), location.href);
-    var n = parseInt(u.searchParams.get('tab'), 10);
-    var target = u.hash ? document.querySelector(u.hash) : null;
-    closeCard(false);
-    var tb = n > 0 ? document.getElementById('tab-' + n) : null;
-    if(tb) tb.click();
-    if(target) target.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
-  });
-  document.querySelectorAll('[data-qs]').forEach(function(it){
-    it.setAttribute('aria-haspopup', 'dialog');
-    it.addEventListener('click', function(){ openCard(it); });
-  });
-  closeBtn.addEventListener('click', function(){ closeCard(); });
-  modal.addEventListener('click', function(e){ if(e.target === modal) closeCard(); });
-  document.addEventListener('keydown', function(e){
-    if(modal.hidden) return;
-    if(e.key === 'Escape'){ closeCard(); return; }
-    if(e.key === 'Tab'){
-      var f = card.querySelectorAll('button, a[href]');
-      var first = f[0], last = f[f.length - 1];
-      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
-      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
-    }
-  });
-})();
-</script>
 
 
 <!-- Custom cursor -->
 
+<script>
+  /* Links to #how-to-login / #faq open the matching dropdown */
+  (function(){
+    var ids = {'#how-to-login':'how-to-login', '#faq':'faq-dd'};
+    function sync(){
+      var id = ids[location.hash]; var d = id && document.getElementById(id);
+      if(d) d.open = true;
+    }
+    window.addEventListener('hashchange', sync); sync();
+  })();
+</script>
+<script>
+  /* Login dropdown: a stitch line is drawn down through the four step numbers */
+  (function(){
+    var dd = document.getElementById('how-to-login'); if(!dd) return;
+    var NS = 'http://www.w3.org/2000/svg', n = 0, timer;
+    function el(name, attrs){ var e = document.createElementNS(NS, name); for(var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+    function build(){
+      var old = dd.querySelector('.login-stitch'); if(old) old.remove();
+      if(!dd.open) return;
+      var body = dd.querySelector('.login-body'), ol = dd.querySelector('.login-steps');
+      var lis = ol.querySelectorAll('li'); if(lis.length < 2) return;
+      var top = ol.offsetTop, h = ol.offsetHeight, id = 'lsm' + (++n), d = '', pts = [];
+      Array.prototype.forEach.call(lis, function(li){ pts.push(li.offsetTop + 16); });
+      d = 'M16,' + pts[0] + ' L16,' + pts[pts.length - 1];
+      var svg = el('svg', {'class':'login-stitch', width:32, height:h, viewBox:'0 0 32 ' + h, 'aria-hidden':'true', focusable:'false'});
+      svg.style.top = top + 'px';
+      var defs = el('defs', {}), mask = el('mask', {id:id, maskUnits:'userSpaceOnUse', x:-20, y:-10, width:72, height:h + 20});
+      mask.appendChild(el('path', {'class':'ls-mask', pathLength:1, d:d}));
+      defs.appendChild(mask); svg.appendChild(defs);
+      var g = el('g', {mask:'url(#' + id + ')'}); g.appendChild(el('path', {'class':'ls-line', d:d})); svg.appendChild(g);
+      body.insertBefore(svg, body.firstChild);
+    }
+    dd.addEventListener('toggle', function(){ requestAnimationFrame(build); });
+    window.addEventListener('resize', function(){ clearTimeout(timer); timer = setTimeout(function(){ if(dd.open) build(); }, 150); });
+    if(dd.open) requestAnimationFrame(build);
+  })();
+</script>
+<script>
+  /* Download card: keep the text exactly where it sits when the login dropdown is closed,
+     so opening the dropdown only grows the card downwards and nothing above it moves. */
+  (function(){
+    var card = document.querySelector('.cta-card'); if(!card) return;
+    var copy = card.querySelector('.cta-copy'), media = card.querySelector('.cta-media'), dd = document.getElementById('how-to-login');
+    function place(){
+      card.style.removeProperty('--cta-offset');
+      var sideBySide = media.getBoundingClientRect().left > copy.getBoundingClientRect().left + 40;
+      if(!sideBySide) return;
+      var extra = dd && dd.open ? dd.offsetHeight - dd.querySelector('summary').offsetHeight : 0;
+      var offset = Math.max(0, (media.offsetHeight - (copy.offsetHeight - extra)) / 2);
+      card.style.setProperty('--cta-offset', offset + 'px');
+    }
+    var t; window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(place, 120); });
+    window.addEventListener('load', place);
+    place();
+  })();
+</script>
 <script>BRACLayout.popup()</script>
 <script src="shared.js"></script>
 <script src="lang.js"></script>
